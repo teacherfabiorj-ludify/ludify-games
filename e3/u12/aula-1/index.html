@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Life's Little Lessons · Evolve 3 · Unit 12 opener + 12.1 warm-up</title>
+<title>Life's Little Lessons · Evolve 3 · Unit 12 · Aula 1</title>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#1D3557;--card:#FFFDF7;--ink:#1D2433;--red:#E63946;--sky:#A8DADC;--blue:#457B9D;--yel:#FFC857;--grn:#2A9D8F;--muted:#788199;--soft:#EEF4F6}
@@ -59,6 +59,66 @@ button{font-family:Fredoka,sans-serif;cursor:pointer;border:none}
 .notes{display:none;width:min(1080px,100%);background:#FFF6C8;border-radius:16px;padding:12px 18px;margin-top:12px;font-size:16px;line-height:1.5;text-align:left}
 .notes.show{display:block}.nbtn{background:none;color:#9fb4c9;font-size:15px;margin-top:10px}
 .hidden{display:none!important}
+
+/* official setup */
+.modes{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin:16px 0}
+.mode{width:300px;border-radius:22px;padding:18px;background:var(--soft);border:4px solid transparent;cursor:pointer}
+.mode.on{border-color:var(--blue);background:#e2f0f6}
+.mode .e{font-size:52px}.mode .t{font-family:Fredoka;font-size:24px}.mode .d{font-size:16px;color:var(--muted)}
+.names{display:flex;flex-direction:column;gap:8px;align-items:center;margin-top:8px}
+.nrow{display:flex;gap:8px;align-items:center}
+.nrow input{font-family:Fredoka;font-size:22px;border:none;border-bottom:3px solid #d5dde2;outline:none;width:240px;text-align:center;background:transparent;color:var(--ink)}
+.nrow .dot{width:16px;height:16px;border-radius:50%}
+.nrow button{background:none;font-size:20px;color:var(--muted)}
+.tplay{font-size:17px;color:var(--muted);margin-top:10px;display:flex;gap:8px;justify-content:center;align-items:center}
+.tplay input{width:20px;height:20px;accent-color:var(--grn)}
+.warn{color:#c0612b;font-size:16px;min-height:22px;margin-top:6px}
+.tabs{flex-wrap:wrap}
+/* vocab */
+.vcard{width:min(620px,94%);margin:8px auto;background:var(--ink);border-radius:26px;padding:16px 20px;color:#fff}
+.vcard .ve{font-size:84px;line-height:1.1}
+.vcard .vp{font-family:Fredoka;font-size:30px;line-height:1.3;margin-top:4px}
+.ans{font-family:Fredoka;font-size:28px;min-height:40px;margin-top:8px;color:var(--grn)}
+.ans b{color:var(--red);font-size:34px}
+.wbank{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:960px;margin:8px auto 0}
+.wbank span{font-family:Fredoka;font-size:18px;background:var(--soft);border-radius:999px;padding:4px 12px}
+.wbank span.used{opacity:.3;text-decoration:line-through}
+.prog{font-size:17px;color:var(--muted)}
+/* grammar */
+.story{max-width:900px;margin:6px auto;text-align:left;background:#FFF1E0;border-radius:20px;padding:12px 22px}
+.story .ln{font-family:Fredoka;font-size:23px;line-height:1.5;opacity:.12;transition:.4s}
+.story .ln.on{opacity:1}
+.ip{color:var(--red);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:980px;margin:8px auto}
+.qch{font-family:Fredoka;font-size:22px;background:#fff;border:3px solid #dfe6ec;border-radius:999px;padding:5px 15px;cursor:pointer}
+.qch.sel{border-color:var(--blue);background:#e8f1fb}
+.fb{font-family:Fredoka;font-size:22px;min-height:30px}
+.pgrid{display:grid;grid-template-columns:110px repeat(3,1fr);gap:8px;max-width:900px;margin:8px auto}
+.pgrid .hd{font-family:Fredoka;font-size:22px;align-self:center}
+.cell{background:var(--soft);border-radius:14px;min-height:62px;cursor:pointer;border:3px dashed transparent;font-family:Fredoka;font-size:21px;display:flex;flex-direction:column;justify-content:center;color:var(--grn)}
+.cell:hover{border-color:#b9c9d3}
+.q{display:flex;align-items:center;gap:12px;background:var(--soft);border-radius:14px;padding:8px 14px;margin:6px auto;max-width:980px;font-family:Fredoka;font-size:21px;text-align:left}
+.q .a{visibility:hidden;color:var(--grn);margin-left:auto;text-align:right}
+.q button{background:#fff;border-radius:10px;padding:4px 10px;font-size:15px;flex:none}
+.rule{font-family:Fredoka;font-size:23px;margin:7px auto;max-width:980px;background:var(--soft);border-radius:14px;padding:8px 14px;text-align:left;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rule .blank{display:inline-block;min-width:90px;border-bottom:3px solid var(--blue);text-align:center;color:var(--blue)}
+.rule .opts{margin-left:auto;display:flex;gap:6px}
+.rule .opts button{background:#fff;border:2px solid #cfdde4;border-radius:10px;padding:3px 10px;font-size:18px}
+.rule.ok{background:#d9f1ea}
+.dare{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.dare span{font-family:Fredoka;font-size:32px;background:var(--soft);border-radius:18px;padding:10px 22px}
+.dare span.pp{background:var(--ink);color:var(--yel)}
+.fix{font-family:Fredoka;font-size:36px;background:#ffe9eb;border-radius:18px;padding:12px 22px;display:inline-block;margin:10px 0}
+/* speaking */
+.dice{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.die{width:250px;border-radius:20px;padding:10px;background:var(--soft)}
+.die .dl{font-size:15px;color:var(--muted);font-weight:800;letter-spacing:1px}
+.die .dv{font-family:Fredoka;font-size:26px;min-height:36px}
+.plan{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px 0}
+.plan span{font-family:Fredoka;font-size:19px;background:#FFF1E0;border-radius:12px;padding:5px 12px}
+.qlist{max-width:900px;margin:6px auto;text-align:left}
+.qlist div{font-family:Fredoka;font-size:23px;background:var(--soft);border-radius:12px;padding:6px 14px;margin:5px 0}
+.qlist b{color:var(--blue)}
 .ludify-logo{height:48px;width:auto;background:#fff;border-radius:12px;padding:4px 10px;box-shadow:0 2px 8px rgba(0,0,0,.18);flex:none}
 </style>
 </head>
@@ -69,19 +129,25 @@ button{font-family:Fredoka,sans-serif;cursor:pointer;border:none}
   <div class="tabs hidden" id="tabs">
     <button data-t="cover" class="on">A · Cover page</button>
     <button data-t="warm">B · 12.1 warm-up</button>
+    <button data-t="vocab">C · Vocabulary</button>
+    <button data-t="gram">D · Grammar Detective</button>
+    <button data-t="speak">E · Speaking</button>
   </div>
   <div class="players" id="players"></div>
 </div>
 
 <!-- SETUP -->
 <div class="card" id="setup">
-  <div class="emoji">🧑‍🤝‍🧑</div>
-  <p class="h">Who's here today?</p>
-  <div class="setup">
-    <div class="srow" id="setupRows"></div>
-    <div class="swarn" id="swarn"></div>
+  <p class="h">Who is participating?</p>
+  <div class="modes">
+    <div class="mode on" id="mVip" onclick="setMode(1)"><div class="e">🙋🧑‍🏫</div><div class="t">1 student + teacher</div><div class="d">VIP: student vs. teacher</div></div>
+    <div class="mode" id="mGrp" onclick="setMode(2)"><div class="e">🙋🙋🙋</div><div class="t">A group</div><div class="d">2 to 4 students: competition!</div></div>
   </div>
-  <div class="row"><button class="btn y" onclick="start()">Let's start ➜</button></div>
+  <div class="names" id="names"></div>
+  <div class="row" id="addRow"><button class="btn g" onclick="addStudent()">➕ Add a student</button></div>
+  <div class="tplay hidden" id="tplayRow"><input type="checkbox" id="tplay"> <label for="tplay">The teacher plays too</label></div>
+  <div class="warn" id="warn"></div>
+  <div class="row"><button class="btn y" onclick="start()">Let's go ➜</button></div>
 </div>
 
 <!-- A · COVER PAGE -->
@@ -172,15 +238,133 @@ button{font-family:Fredoka,sans-serif;cursor:pointer;border:none}
   </div>
 </div>
 
+
+<!-- C · VOCABULARY -->
+<div class="card hidden" id="vocab">
+  <div id="vGame">
+    <p class="h">💥 Oops! What happened?</p>
+    <p class="sub">Look at the accident. Say what happened in one sentence, with the right verb!</p>
+    <div class="prog" id="vProg"></div>
+    <div class="turn" id="vTurn"></div>
+    <div class="vcard"><div class="ve" id="vEm"></div><div class="vp" id="vPr"></div></div>
+    <div class="timer" id="vTimer"></div>
+    <div class="ans" id="vAns"></div>
+    <div class="row">
+      <button class="btn t" onclick="vOk()">✅ Correct! +1</button>
+      <button class="btn r" onclick="vSteal()">🔁 Steal!</button>
+      <button class="btn g" onclick="vReveal()">👀 Show answer</button>
+      <button class="btn b" onclick="vNext()">Next accident ➜</button>
+    </div>
+    <div class="row"><button class="btn g" style="font-size:16px;padding:7px 14px" onclick="$('wbank').classList.toggle('hidden')">📖 Word bank</button></div>
+    <div class="wbank hidden" id="wbank"></div>
+  </div>
+  <div id="vEnd" class="hidden">
+    <div class="emoji">🏆</div>
+    <div class="big" id="vWin"></div>
+    <div class="turn">Which of these accidents has happened to <u>you</u>? 🤭</div>
+    <div class="row"><button class="btn y" onclick="vInit()">↺ Play again</button></div>
+  </div>
+</div>
+
+<!-- D · GRAMMAR DETECTIVE -->
+<div class="card hidden" id="gram">
+  <div class="steps" id="gsteps"></div>
+
+  <div class="gs" data-s="1">
+    <p class="h">🍟 The ketchup story</p>
+    <p class="sub">Leo had a funny accident in a restaurant. Read his story, one line at a time.</p>
+    <div class="story" id="story"></div>
+    <div class="row"><button class="btn t" id="stBtn" onclick="stNext()">▶ Next line</button><button class="btn g" onclick="stReset()">↺ Again</button></div>
+    <p class="sub" style="margin-top:8px">How would you feel? What would you do? 🤔</p>
+  </div>
+
+  <div class="gs hidden" data-s="2">
+    <p class="h">🗂️ Sort the clues</p>
+    <p class="sub">Click a word, then click its place in the table.</p>
+    <div class="chips" id="pchips"></div>
+    <div class="fb" id="pFb"></div>
+    <div class="pgrid" id="pgrid"></div>
+  </div>
+
+  <div class="gs hidden" data-s="3">
+    <p class="h">🔍 Look closer</p>
+    <div id="ccq"></div>
+  </div>
+
+  <div class="gs hidden" data-s="4">
+    <p class="h">📏 Build the rule</p>
+    <p class="sub">Choose the right option to complete each rule.</p>
+    <div id="rules"></div>
+    <div class="fb" id="rFb"></div>
+  </div>
+
+  <div class="gs hidden" data-s="5">
+    <p class="h">🎲 Pronoun dare</p>
+    <div class="turn" id="pdWho"></div>
+    <div id="pdCard"></div>
+    <div class="turn" id="pdTask" style="font-size:24px"></div>
+    <div class="timer" id="pdTimer"></div>
+    <div class="row">
+      <button class="btn y" onclick="pdNew()">🎲 New card</button>
+      <button class="btn b" onclick="pdReveal()">👀 Answer</button>
+      <button class="btn t" onclick="pdOk()">✅ Correct! +1</button>
+    </div>
+  </div>
+
+  <div class="row" style="margin-top:16px">
+    <button class="btn g" onclick="ggo(gstep-1)">⟵ Back</button>
+    <button class="btn b" onclick="ggo(gstep+1)">Next step ➜</button>
+  </div>
+</div>
+
+<!-- E · SPEAKING -->
+<div class="card hidden" id="speak">
+  <div id="spGame">
+    <p class="h">🗂️ The Accident Files</p>
+    <p class="sub" id="spRound"></p>
+    <div class="turn" id="spTurn"></div>
+    <div class="dice">
+      <div class="die"><div class="dl">📍 WHERE?</div><div class="dv" id="spWhere">?</div></div>
+      <div class="die"><div class="dl">⭐ BONUS VERB</div><div class="dv" id="spVerb">?</div></div>
+    </div>
+    <div class="plan" id="spPlan"><span>What happened?</span><span>Where? When?</span><span>Who was there?</span><span>How did you feel?</span><span>What did you learn?</span></div>
+    <div class="qlist" id="spQs"></div>
+    <div class="lesson hidden" id="spLesson" style="font-size:34px">"The lesson I learned was…"</div>
+    <div class="timer" id="spTimer"></div>
+    <div class="row">
+      <button class="btn y" onclick="spRoll()">🎲 Roll</button>
+      <button class="btn g" onclick="spThink()">🧠 Think (60s)</button>
+      <button class="btn t" onclick="spTell()">🎙️ Tell it! (90s)</button>
+      <button class="btn b" onclick="spAsk()">❓ Reporters ask</button>
+      <button class="btn r" onclick="spLessonShow()">🎓 The lesson</button>
+      <button class="btn" onclick="spNext()">Next ➜</button>
+    </div>
+  </div>
+  <div id="spEnd" class="hidden">
+    <div class="emoji">🏅</div>
+    <div class="big">Vote: which story had the <u>best life lesson</u>?</div>
+    <div class="turn">3-2-1… point to the person on your screen! (not yourself 😉)<br><span style="font-size:21px;color:var(--muted)">Winner: +2</span></div>
+    <div class="row"><button class="btn y" onclick="spInit()">↺ New round</button></div>
+  </div>
+</div>
+
 <button class="nbtn" onclick="document.getElementById('notes').classList.toggle('show')">notas do professor</button>
 <div class="notes" id="notes">
-<b>Presença:</b> marque quem veio; os nomes ficam salvos neste navegador. Com 1 aluno, você entra automaticamente como jogador. A ordem de fala percorre todos os presentes antes de repetir alguém.<br><br>
+<b>Quem joga:</b> escolha "1 student + teacher" (VIP: você entra como jogador) ou "A group" e digite os nomes (2 a 4). Marque "The teacher plays too" se quiser jogar com o grupo. A vez de falar percorre todos antes de repetir alguém.<br><br>
 <b>A · Cover page (cerca de 15 min). Deixe a foto de abertura da unidade aberta no livro/Cambridge One.</b><br>
-<b>1. Detail Race (3 min):</b> cobre o Start Speaking A. Cada um, na vez, fala um detalhe novo da foto (<i>"There's water everywhere", "The man looks confused"</i>). Detalhe novo = ✅ (+1). Repetiu ou travou = ❌ (sai da rodada). O último que sobrar ganha +2. Sem trocar de tela: os nomes acendem no topo.<br>
-<b>2. Five minutes before (5 min):</b> é o Start Speaking B virado jogo. A história é contada de trás pra frente na linha do tempo, uma frase por pessoa e por "minuto", e cada um sorteia uma "twist card" que precisa entrar na frase. No final, cada um vota na melhor ideia (sem votar em si mesmo), e você dá +1 pra quem ganhar.<br>
-<b>3. Life lesson… or not? (5 min):</b> é o Start Speaking C. Aparece uma "lição de vida". Todos votam no 3-2-1 com o polegar e o sorteado conta uma experiência real que prova (ou desmente) a lição. 3–4 cartas.<br>
-<b>4. Your turn (2 min):</b> cada um conta uma lição aprendida "do jeito difícil". Isso já introduz o tema da unidade inteira.<br><br>
-<b>B · 12.1 warm-up: Real or invented? (7–8 min).</b> Cada aluno vira contador uma vez. Aparece um tema (sempre um pequeno acidente/mico, como derrubar ou deixar cair algo, de preferência à mesa). O contador decide <b>em segredo</b> se vai contar uma história real ou inventada e tem 60s. Os outros fazem 1 pergunta cada. No 3-2-1, todos mostram 👍 real / 👎 inventada. Quem acertar ganha +1; o contador ganha +1 por cada pessoa que enganou. <b>Não ensine o vocabulário ainda</b> (spill, knock off, slip, drop…): anote as palavras que faltaram pra eles e retome no 2A. A última tela faz a ponte pro 1A (a pergunta de "harmless accidents" do guia).
+<b>1. Detail Race (3 min):</b> cobre o Start Speaking A. Cada um, na vez, fala um detalhe novo da foto (<i>"There's water everywhere", "The man looks confused"</i>). Detalhe novo = ✅ (+1). Repetiu ou travou = ❌ (sai da rodada). O último que sobrar ganha +2.<br>
+<b>2. Five minutes before (5 min):</b> é o Start Speaking B virado jogo. A história é contada na linha do tempo, uma frase por pessoa e por "minuto", e cada um sorteia uma "twist card" que precisa entrar na frase. No final, votam na melhor ideia (sem votar em si mesmo) e você dá +1.<br>
+<b>3. Life lesson… or not? (5 min):</b> é o Start Speaking C. Aparece uma "lição de vida", todos votam no 3-2-1 com o polegar e o sorteado conta uma experiência real que prova (ou desmente) a lição. 3–4 cartas.<br>
+<b>4. Your turn (2 min):</b> cada um conta uma lição aprendida "do jeito difícil".<br><br>
+<b>B · 12.1 warm-up: Real or invented? (7–8 min). Antes do 1A.</b> Cada aluno vira contador uma vez. Aparece um tema (pequeno acidente/mico). O contador decide <b>em segredo</b> se a história é real ou inventada e tem 60s. Os outros fazem perguntas. No 3-2-1, todos mostram 👍 real / 👎 inventada. Acertou = +1; o contador ganha +1 por cada pessoa que enganou. <b>Não ensine o vocabulário ainda</b> (spill, knock off, slip…): anote as palavras que faltaram e retome no 2A. A última tela faz a ponte pro 1A ("harmless accidents").<br><br>
+<b>C · Vocabulary: Oops! What happened? (8 min). Depois do 2A</b> (o aluno já viu as palavras no livro; aqui é o desafio). Aparece uma cena em emoji. O jogador da vez tem 15s para dizer uma frase com o verbo certo (<i>"The cat knocked the vase off the table"</i>). Acertou = ✅ +1. Errou ou travou = 🔁 Steal: o próximo tem 10s para roubar o ponto. "Show answer" mostra o verbo e uma frase-modelo. São 10 cenas. O "Word bank" fica escondido; abra só se o aluno estiver travando. No VIP vocês alternam; de vez em quando erre de propósito o tempo verbal ou a preposição (<i>knocked off the table the vase</i>) e veja se ele corrige.<br><br>
+<b>D · Grammar Detective: indefinite pronouns (12–15 min). Antes do 3A.</b><br>
+<b>1 ·</b> a história do Leo aparece linha por linha (história original, no espírito do 1A). Peça para reagirem.<br>
+<b>2 ·</b> eles classificam os 16 pronomes na tabela every-/some-/any-/no- × pessoa/coisa/lugar. Errou? Pergunte: <i>"Is 'nothing' a person or a thing?"</i>.<br>
+<b>3 ·</b> perguntas de conceito: every- = todos; some- em frases afirmativas, ofertas e pedidos; any- em perguntas e negativas (e "qualquer um" em afirmativas); no- com verbo afirmativo; verbo no singular; "no one" separado. Deixe eles responderem antes de clicar em "answer".<br>
+<b>4 ·</b> eles montam a regra (é o 3A do livro, ampliado). Ao terminar, abra o 3A e confira: 1 all · 2 any- · 3 none. Depois o 3B (exercícios da p. 140) pode ir para casa.<br>
+<b>5 · Pronoun dare:</b> sai um pronome + um tema; o jogador faz uma frase <b>verdadeira</b> sobre a vida dele em 20s. Cerca de 1 em cada 3 cartas é "Fix it!": uma frase com erro (ou correta) para ele corrigir. Correto = +1.<br><br>
+<b>E · Speaking: The Accident Files (12–15 min). É o 4A/4B do livro.</b> Cada um é o "contador" uma vez. 🎲 Roll sorteia onde aconteceu e um verbo bônus (+1 se usar naturalmente). 🧠 60s para pensar (use as perguntas da linha laranja). 🎙️ 90s para contar um pequeno acidente <b>real</b> (dele ou de alguém que ele conhece). ❓ Cada "repórter" recebe uma pergunta com indefinite pronoun para fazer (+1 por pergunta bem feita). 🎓 O contador fecha com "The lesson I learned was…". Na tela final, votação da melhor lição (+2). No VIP: o aluno conta, você é o repórter; depois invertam e ele faz as perguntas.
 </div>
 
 <script>
@@ -188,30 +372,26 @@ const $=id=>document.getElementById(id);
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-/* ===== setup / players ===== */
-const DEF=[{ph:'Student 1',on:true},{ph:'Student 2',on:true},{ph:'Student 3',on:true},{ph:'Teacher',on:false,t:true}];
-let saved=null;try{saved=JSON.parse(localStorage.getItem('ev3-u12-names')||'null')}catch(e){}
-$('setupRows').innerHTML=DEF.map((p,k)=>`<label class="who ${p.on?'':'off'}" id="w${k}">
-  <input type="checkbox" id="c${k}" ${p.on?'checked':''} onchange="setupCheck(${k})">
-  <span>${p.t?'🧑‍🏫':'🙂'}</span>
-  <input type="text" id="t${k}" value="${esc((saved&&saved[k])||(p.t?'Teacher':''))}" placeholder="${p.ph}" spellcheck="false">
-  ${p.t?'<span class="tag">plays too?</span>':''}</label>`).join('');
-let teacherTouched=false;
-function setupCheck(k){if(k===3)teacherTouched=true;
-  const studs=[0,1,2].filter(i=>$('c'+i).checked).length;
-  if(!teacherTouched)$('c3').checked=studs<2;
-  DEF.forEach((_,i)=>$('w'+i).classList.toggle('off',!$('c'+i).checked));
-  const total=[0,1,2,3].filter(i=>$('c'+i).checked).length;
-  $('swarn').textContent=total<2?'You need at least 2 players. Tick the teacher box to play with one student.':(studs<2?'Only one student today: you play together, one-on-one.':'')}
-setupCheck(-1);
-let P=[],S=[];
-function start(){const act=DEF.map((p,k)=>({on:$('c'+k).checked,name:$('t'+k).value.trim()||p.ph})).filter(p=>p.on);
-  if(act.length<2){setupCheck(-1);return}
-  try{localStorage.setItem('ev3-u12-names',JSON.stringify([0,1,2,3].map(k=>$('t'+k).value.trim())))}catch(e){}
-  P=act.map(p=>p.name);S=P.map(()=>0);
-  $('players').innerHTML=P.map((n,i)=>`<div class="pl" id="p${i}"><span class="n">${esc(n)}</span><button onclick="pts(${i},-1)">−</button><span class="s" id="s${i}">0</span><button onclick="pts(${i},1)">+</button></div>`).join('');
+/* ===== setup / players (official) ===== */
+const COLORS=['#FFC857','#A8DADC','#F4A261','#C3B1E1'];
+let mode=1,studs=[''];
+function setMode(m){keep();mode=m;$('mVip').classList.toggle('on',m===1);$('mGrp').classList.toggle('on',m===2);
+  if(m===1)studs=[studs[0]||''];else if(studs.length<2)studs=[studs[0]||'',''];renderNames()}
+function renderNames(){keep();$('names').innerHTML=studs.map((n,i)=>`<div class="nrow"><span class="dot" style="background:${COLORS[i]}"></span><input id="nm${i}" placeholder="Student ${i+1}'s name" value="${esc(n)}" spellcheck="false">${mode===2&&studs.length>2?`<button onclick="rmStudent(${i})" title="remove">✕</button>`:''}</div>`).join('');
+  $('addRow').classList.toggle('hidden',mode===1||studs.length>=4);$('tplayRow').classList.toggle('hidden',mode===1);$('warn').textContent=''}
+function keep(){studs=studs.map((n,i)=>$('nm'+i)?$('nm'+i).value:n)}
+function addStudent(){keep();if(studs.length<4){studs.push('');renderNames()}}
+function rmStudent(i){keep();studs.splice(i,1);renderNames()}
+renderNames();
+let P=[],S=[],teacherIdx=-1;
+function start(){keep();const names=studs.map((n,i)=>n.trim()||('Student '+(i+1)));
+  if(mode===2&&names.length<2){$('warn').textContent='Add at least 2 students for a group.';return}
+  P=names.slice();teacherIdx=-1;
+  if(mode===1||$('tplay').checked){teacherIdx=P.length;P.push('Teacher')}
+  S=P.map(()=>0);
+  $('players').innerHTML=P.map((n,i)=>`<div class="pl" id="p${i}" style="box-shadow:inset 0 -4px 0 ${i===teacherIdx?'#fff':COLORS[i]}"><span class="n">${esc(n)}</span><button onclick="pts(${i},-1)">−</button><span class="s" id="s${i}">0</span><button onclick="pts(${i},1)">+</button></div>`).join('');
   $('setup').classList.add('hidden');$('tabs').classList.remove('hidden');showTab('cover');
-  drReset();scReset();lsInit();wInit();cgo(1)}
+  drReset();scReset();lsInit();wInit();vInit();stReset();pInit();rInit();spInit();cgo(1);ggo(1)}
 function pts(i,d){S[i]=Math.max(0,S[i]+d);$('s'+i).textContent=S[i]}
 function hl(arr){document.querySelectorAll('.pl').forEach((p,k)=>p.classList.toggle('hl',arr.includes(k)))}
 function outs(arr){document.querySelectorAll('.pl').forEach((p,k)=>p.classList.toggle('out',arr.includes(k)))}
@@ -224,8 +404,10 @@ function stopTimer(id){clearInterval(timers[id]);$(id).textContent=''}
 
 /* tabs */
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>showTab(b.dataset.t));
+const TABS=['cover','warm','vocab','gram','speak'];
 function showTab(t){document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x.dataset.t===t));
-  $('cover').classList.toggle('hidden',t!=='cover');$('warm').classList.toggle('hidden',t!=='warm');hl([]);outs([])}
+  TABS.forEach(k=>$(k).classList.toggle('hidden',k!==t));hl([]);outs([]);
+  if(t==='cover')cgo(cstep);if(t==='vocab'&&vCur>=0)hl([vCur])}
 
 /* ===== A · cover ===== */
 const CST=['1 · Detail race','2 · Five minutes before','3 · Life lesson?','4 · Your turn'];
@@ -295,6 +477,140 @@ function wQuestions(){stopTimer('wTimer');const others=P.map((_,i)=>i).filter(i=
 function wCountdown(){let n=3;$('wCount').textContent=n;const iv=setInterval(()=>{n--;if(n>0)$('wCount').textContent=n;else{clearInterval(iv);$('wCount').textContent='👍 real · 👎 fake';
   $('wTask').innerHTML=`${esc(P[wOrder[wI]])}, tell the truth! Right guess = +1 · storyteller +1 for each person fooled`}},800)}
 function wNext(){if(wI<wOrder.length-1){wI++;wRender()}else{hl([]);stopTimer('wTimer');$('wGame').classList.add('hidden');$('wBridge').classList.remove('hidden')}}
+
+/* ===== C · vocabulary ===== */
+const VOC=[
+ {e:'☕💦👕',p:'Coffee + your new white shirt',v:'spill',s:'I spilled coffee on my shirt.'},
+ {e:'🐈🏺💥',p:'The cat + a vase on the table',v:'knock off',s:'The cat knocked the vase off the table.'},
+ {e:'🧼🚿🤸',p:'The bathroom floor was wet…',v:'slip',s:'I slipped on the wet floor.'},
+ {e:'🛍️🍊⬇️',p:'You opened the car door and the groceries…',v:'fall out',s:'The oranges fell out of the bag.'},
+ {e:'🚪🐕💨',p:'The dog ran away! The door…',v:'leave open',s:'Someone left the door open.'},
+ {e:'🍳🔥😱',p:'You went out and the stove…',v:'leave on',s:'I left the stove on.'},
+ {e:'🥛💔🧹',p:'There\'s broken glass on the floor',v:'pick up',s:'I picked up the broken glass.'},
+ {e:'🗄️📦📦',p:'He was looking for his keys in the cupboard…',v:'pull out',s:'He pulled everything out of the cupboard.'},
+ {e:'🥤🫨💦',p:'A can of soda… and then you opened it',v:'shake',s:'She shook the soda and it went everywhere.'},
+ {e:'🚲🔧🙂',p:'Your bike hit a wall, but you can still ride it',v:'damage',s:'I damaged my bike, but I can still ride it.'},
+ {e:'📱🚗💀',p:'Your phone fell in the street… and a car…',v:'destroy',s:'A car destroyed my phone.'},
+ {e:'🛋️👉🐶',p:'The sofa is broken. "It wasn\'t me! It was the dog!"',v:'blame',s:'She blamed the dog for the sofa.'},
+ {e:'🎧💥😡',p:'Your brother broke your headphones',v:'be mad at',s:'I was so mad at my brother!'},
+ {e:'🎂⬇️😔',p:'You dropped your friend\'s birthday cake',v:'feel bad (about)',s:'I felt really bad about the cake.'}];
+const VROUNDS=10;
+let vDeck=[],vI=0,vTurns=null,vCur=-1,vFirst=-1,vStolen=false,vUsed={};
+function vInit(){vDeck=shuffle(VOC).slice(0,VROUNDS);vI=0;vTurns=makeTurns();vUsed={};$('vGame').classList.remove('hidden');$('vEnd').classList.add('hidden');
+  $('wbank').innerHTML=VOC.map((c,i)=>`<span id="wb${i}">${c.v}</span>`).join('');vRound()}
+function vRound(){const c=vDeck[vI];vCur=vTurns.next();vFirst=vCur;vStolen=false;hl([vCur]);
+  $('vProg').textContent=`Accident ${vI+1} / ${vDeck.length}`;$('vEm').textContent=c.e;$('vPr').textContent=c.p;$('vAns').innerHTML='';
+  $('vTurn').innerHTML=`<b>${esc(P[vCur])}</b>, what happened? (15s)`;timer('vTimer',15)}
+function vReveal(){const c=vDeck[vI];stopTimer('vTimer');$('vAns').innerHTML=`<b>${c.v}</b> · "${c.s}"`;
+  const k=VOC.indexOf(c);if($('wb'+k))$('wb'+k).classList.add('used')}
+function vOk(){if(vCur<0)return;pts(vCur,1);$('vTurn').innerHTML=`✅ +1 for <b>${esc(P[vCur])}</b>!`;vReveal();vCur=-1}
+function vSteal(){if(vCur<0||vStolen||P.length<2)return;vStolen=true;
+  const others=P.map((_,i)=>i).filter(i=>i!==vFirst);vCur=others[Math.floor(Math.random()*others.length)];hl([vCur]);
+  $('vTurn').innerHTML=`🔁 <b>${esc(P[vCur])}</b>, steal it! (10s)`;timer('vTimer',10)}
+function vNext(){if(vI<vDeck.length-1){vI++;vRound()}else{stopTimer('vTimer');hl([]);vCur=-1;
+  const best=Math.max(...S);const w=P.filter((_,i)=>S[i]===best);
+  $('vWin').innerHTML=`Top of the scoreboard: <b style="color:var(--red)">${w.map(esc).join(' & ')}</b>`;
+  $('vGame').classList.add('hidden');$('vEnd').classList.remove('hidden')}}
+
+/* ===== D · grammar detective ===== */
+const GST=['1 · The story','2 · Sort','3 · Look closer','4 · The rule','5 · Pronoun dare'];
+let gstep=1;
+$('gsteps').innerHTML=GST.map((s,i)=>`<button id="gb${i+1}" onclick="ggo(${i+1})">${s}</button>`).join('');
+function ggo(n){gstep=Math.max(1,Math.min(5,n));document.querySelectorAll('.gs').forEach(s=>s.classList.toggle('hidden',+s.dataset.s!==gstep));
+  GST.forEach((_,i)=>$('gb'+(i+1)).classList.toggle('on',i+1===gstep));hl([]);if(gstep===5&&!$('pdCard').innerHTML)pdNew()}
+const W=s=>`<span class="ip">${s}</span>`;
+const STORY=[
+ `Last month I was in a restaurant ${W('somewhere')} downtown with my family. 🍔`,
+ `${W('Everyone')} was really hungry, and the place was full.`,
+ `I tried to open a new bottle of ketchup, but ${W('nothing')} came out.`,
+ `So I shook it… hard. Ketchup flew ${W('everywhere')}! 💥`,
+ `${W('Someone')} at the next table had ketchup all over his shirt. 👔`,
+ `For a second, ${W('nobody')} said ${W('anything')}.`,
+ `I wanted to disappear, but there was ${W('nowhere')} to hide. 🙈`,
+ `Then the man laughed: "Don't worry. ${W('Anyone')} can make a mistake!"`,
+ `${W('No one')} was mad at me. But I didn't touch the ketchup again. 😅`];
+let sti=0;
+function stReset(){sti=0;$('story').innerHTML=STORY.map((l,i)=>`<div class="ln" id="sl${i}">${l}</div>`).join('');$('stBtn').disabled=false}
+function stNext(){if(sti>=STORY.length)return;$('sl'+sti).classList.add('on');sti++;if(sti>=STORY.length)$('stBtn').disabled=true}
+const ROWS=['every-','some-','any-','no-'],COLS=['👤 person','📦 thing','📍 place'];
+const PW=[['everyone',0,0],['everybody',0,0],['everything',0,1],['everywhere',0,2],['someone',1,0],['somebody',1,0],['something',1,1],['somewhere',1,2],
+ ['anyone',2,0],['anybody',2,0],['anything',2,1],['anywhere',2,2],['no one',3,0],['nobody',3,0],['nothing',3,1],['nowhere',3,2]];
+let pOrder=[],pSel=null,pDone={};
+function pInit(){pOrder=shuffle(PW.map((_,i)=>i));pSel=null;pDone={};$('pFb').textContent='';
+  $('pgrid').innerHTML='<div></div>'+COLS.map(c=>`<div class="hd">${c}</div>`).join('')+ROWS.map((r,ri)=>`<div class="hd">${r}</div>`+COLS.map((_,ci)=>`<div class="cell" id="pc${ri}_${ci}" onclick="pDrop(${ri},${ci})"></div>`).join('')).join('');pRender()}
+function pRender(){const left=pOrder.filter(i=>!pDone[i]);
+  $('pchips').innerHTML=left.map(i=>`<span class="qch ${pSel===i?'sel':''}" onclick="pPick(${i})">${PW[i][0]}</span>`).join('')||'<div class="fb" style="color:var(--grn)">🎉 Table complete! What patterns do you see?</div>';
+  ROWS.forEach((_,ri)=>COLS.forEach((_,ci)=>$('pc'+ri+'_'+ci).innerHTML=Object.keys(pDone).filter(i=>PW[i][1]===ri&&PW[i][2]===ci).map(i=>PW[i][0]).join('<br>')))}
+function pPick(i){pSel=i;$('pFb').textContent='';pRender()}
+function pDrop(r,c){if(pSel===null){$('pFb').innerHTML='<span style="color:var(--muted)">First click a word, then a box.</span>';return}
+  const w=PW[pSel];if(w[1]===r&&w[2]===c){pDone[pSel]=1;$('pFb').innerHTML=`<span style="color:var(--grn)">✅ Yes! "${w[0]}"</span>`}
+  else $('pFb').innerHTML=`<span style="color:var(--red)">❌ Hmm… is "${w[0]}" a person, a thing or a place? Look at the start of the word!</span>`;
+  pSel=null;pRender()}
+const CCQ=[
+ ['"<b>Everyone</b> was hungry." How many people were hungry?','all of them 💯'],
+ ['"<b>Someone</b> had ketchup on his shirt." Do we know his name? Is it important?','no · it\'s not important'],
+ ['"<b>Nobody</b> said <b>anything</b>." Why not "nobody said nothing"?','one negative is enough! no- + positive verb'],
+ ['"I didn\'t see <b>anyone</b>." Is the sentence positive or negative?','negative → any-'],
+ ['"Is there <b>anything</b> in the fridge?" What kind of sentence?','a question → any-'],
+ ['"Would you like <b>something</b> to eat?" Question… but some-. Why?','it\'s an offer 🍕 (offers & requests → some-)'],
+ ['"<b>Anyone</b> can make a mistake." What does "anyone" mean here?','any person, it doesn\'t matter who'],
+ ['"Everyone <b>was</b> mad" or "everyone <b>were</b> mad"?','was (singular verb)'],
+ ['"no one" or "noone"?','no one = two words (the others are one word)']];
+$('ccq').innerHTML=CCQ.map((q,i)=>`<div class="q">❓ <span>${q[0]}</span><span class="a" id="cq${i}">${q[1]}</span><button onclick="document.getElementById('cq${i}').style.visibility='visible'">answer</button></div>`).join('');
+const RULES=[
+ ['Words with <b>every-</b> mean',['all','some','none'],0],
+ ['In <b>questions</b> and <b>negative</b> sentences we usually use',['some-','any-','every-'],1],
+ ['Words with <b>no-</b> mean',['all','a few','none'],2],
+ ['In <b>offers</b> and <b>requests</b> (Would you like…? Can…?) we often use',['some-','any-','no-'],0],
+ ['With <b>no-</b> words, the verb is',['positive','negative'],0],
+ ['After <b>everyone / nobody</b>, the verb is',['singular (was)','plural (were)'],0],
+ ['<b>-one</b> and <b>-body</b> mean',['the same','different things'],0]];
+let rDone={};
+function rInit(){rDone={};$('rFb').textContent='';$('rules').innerHTML=RULES.map((r,i)=>`<div class="rule" id="ru${i}"><span>${r[0]}</span><span class="blank" id="rb${i}">?</span><span class="opts">${r[1].map((o,k)=>`<button onclick="rPick(${i},${k})">${o}</button>`).join('')}</span></div>`).join('')}
+function rPick(i,k){const r=RULES[i];if(k===r[2]){rDone[i]=1;$('rb'+i).textContent=r[1][k];$('ru'+i).classList.add('ok');
+  $('rFb').innerHTML=Object.keys(rDone).length===RULES.length?'<span style="color:var(--grn)">🕵️ Case closed! Now check with exercise 3A in the book.</span>':''}
+  else{$('rFb').innerHTML=`<span style="color:var(--red)">❌ Not "${r[1][k]}". Look at the story again!</span>`}}
+const PRON=['someone','something','somewhere','anyone','anything','anywhere','everyone','everything','everywhere','no one','nothing','nowhere'];
+const TOP=['your kitchen','last weekend','your phone','your city','your family','your English class','your bag right now','your childhood','your fridge','the last party you went to','your best friend','your next vacation'];
+const FIX=[
+ ['I didn\'t say nothing.','✗ I didn\'t say anything. / I said nothing.'],
+ ['Everyone were mad at me.','✗ Everyone was mad at me.'],
+ ['Nobody didn\'t help me.','✗ Nobody helped me.'],
+ ['Can someone pass me the salt?','✓ Correct!'],
+ ['I can\'t find my keys anywhere.','✓ Correct!'],
+ ['Noone saw the accident.','✗ No one saw the accident.'],
+ ['I went anywhere last weekend.','✗ I didn\'t go anywhere / I went nowhere.'],
+ ['Everybody love pizza.','✗ Everybody loves pizza.'],
+ ['There\'s nothing in the fridge.','✓ Correct!'],
+ ['Is there anybody home?','✓ Correct!']];
+let pdTurns=null,pdCur=null,pdFix=[],pdWho=-1;
+function pdNew(){if(!pdTurns){pdTurns=makeTurns();pdFix=shuffle(FIX)}
+  pdWho=pdTurns.next();hl([pdWho]);$('pdWho').innerHTML=`🎯 <b>${esc(P[pdWho])}</b>'s card`;
+  if(Math.random()<0.34){if(!pdFix.length)pdFix=shuffle(FIX);const f=pdFix.pop();pdCur={t:'fix',f};
+    $('pdCard').innerHTML=`<div class="fix">🛠️ Fix it! "${f[0]}"</div>`;$('pdTask').innerHTML='Correct or wrong? If it\'s wrong, fix it!';timer('pdTimer',15)}
+  else{const p=PRON[Math.floor(Math.random()*PRON.length)],t=TOP[Math.floor(Math.random()*TOP.length)];pdCur={t:'dare'};
+    $('pdCard').innerHTML=`<div class="dare"><span class="pp">${p}</span><span>📍 ${t}</span></div>`;
+    $('pdTask').innerHTML='Make a <b>true</b> sentence about you!<br><span style="font-size:20px;color:var(--muted)">The others: is it correct? Is it true? 🤔</span>';timer('pdTimer',20)}}
+function pdReveal(){if(!pdCur)return;stopTimer('pdTimer');$('pdTask').innerHTML=pdCur.t==='fix'?`<b>${pdCur.f[1]}</b>`:'Group: thumbs up 👍 if it\'s correct!'}
+function pdOk(){if(pdWho<0)return;pts(pdWho,1);pdNew()}
+
+/* ===== E · speaking ===== */
+const WHERE=['🍽️ at a restaurant','🏠 in the kitchen','🎉 at a party','🏢 at work / school','🛒 at the supermarket','🚌 on the street / bus','✈️ on a trip','🛁 in the bathroom','👨‍👩‍👧 at a family lunch','🏋️ at the gym'];
+const RQ=['Did anyone see it?','Did someone help you?','Was everyone looking at you?','Did you say anything?','Was anything damaged?','Did you blame anybody?','Was anybody mad at you?','Did you go anywhere after that?','Did you feel bad about anything?','Is there anything you\'d do differently?','Did anybody laugh?','Did you tell anyone about it later?'];
+let spOrder=[],spI=0,spQDeck=[];
+function spInit(){spOrder=shuffle(P.map((_,i)=>i));spI=0;spQDeck=shuffle(RQ);$('spGame').classList.remove('hidden');$('spEnd').classList.add('hidden');spRender()}
+function spRender(){const who=spOrder[spI];hl([who]);$('spRound').textContent=`Story ${spI+1} / ${spOrder.length}`;
+  $('spTurn').innerHTML=`🎙️ <b>${esc(P[who])}</b>, tell us about a small accident!`;
+  $('spWhere').textContent='?';$('spVerb').textContent='?';$('spQs').innerHTML='';$('spLesson').classList.add('hidden');$('spPlan').classList.remove('hidden');stopTimer('spTimer')}
+function spRoll(){let k=0;const iv=setInterval(()=>{$('spWhere').textContent=WHERE[Math.floor(Math.random()*WHERE.length)];$('spVerb').textContent=VOC[Math.floor(Math.random()*VOC.length)].v;if(++k>9)clearInterval(iv)},90)}
+function spThink(){$('spPlan').classList.remove('hidden');timer('spTimer',60)}
+function spTell(){timer('spTimer',90)}
+function spAsk(){stopTimer('spTimer');const who=spOrder[spI];const others=P.map((_,i)=>i).filter(i=>i!==who);
+  const per=others.length===1?2:1;let html='';
+  others.forEach(o=>{for(let k=0;k<per;k++){if(!spQDeck.length)spQDeck=shuffle(RQ);html+=`<div><b>${esc(P[o])}</b>: ${spQDeck.pop()}</div>`}});
+  $('spQs').innerHTML='<div style="background:none;font-size:18px;color:var(--muted);padding:0 4px">📰 Reporters, ask your question (+1):</div>'+html;$('spPlan').classList.add('hidden')}
+function spLessonShow(){$('spQs').innerHTML='';$('spLesson').classList.remove('hidden');timer('spTimer',30)}
+function spNext(){if(spI<spOrder.length-1){spI++;spRender()}else{hl([]);stopTimer('spTimer');$('spGame').classList.add('hidden');$('spEnd').classList.remove('hidden')}}
 </script>
 </body>
 </html>
