@@ -3,53 +3,115 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Looking Good · Evolve 2 · Unit 9 opener + 9.1 warm-up (VIP)</title>
+<title>Looking Good · Evolve 2 · Unit 9 · Aula 1</title>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#3D1E3F;--card:#FFFCF8;--ink:#2A1A2C;--pink:#F15BB5;--yel:#FEE440;--teal:#00BBF9;--grn:#00C49A;--red:#EF476F;--muted:#857590;--soft:#F6EEF6}
+:root{--bg:#3D1E3F;--card:#FFFCF8;--ink:#2A1A2C;--acc:#D63A9A;--yel:#FEE440;--grn:#00A884;--red:#EF476F;--muted:#857590;--soft:#F6EEF6;--soft2:#FFF0E0}
+
 *{box-sizing:border-box}html,body{margin:0;min-height:100%}
 body{background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;font-weight:600;display:flex;flex-direction:column;align-items:center;padding:16px}
 button{font-family:Fredoka,sans-serif;cursor:pointer;border:none}
-.top{width:min(1080px,100%);display:flex;align-items:center;gap:12px;color:#fff;margin-bottom:10px;flex-wrap:wrap}
-.title{font-family:Fredoka;font-size:30px;font-weight:700}.title span{color:var(--yel)}
-.tabs{display:flex;gap:8px}
+.top{width:min(1100px,100%);display:flex;align-items:center;gap:12px;color:#fff;margin-bottom:10px;flex-wrap:wrap}
+.title{font-family:Fredoka;font-size:28px;font-weight:700}.title span{color:var(--yel)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
 .tabs button{background:rgba(255,255,255,.12);color:#fff;font-size:17px;padding:8px 14px;border-radius:14px}
 .tabs button.on{background:var(--yel);color:var(--ink)}
-.score{margin-left:auto;display:flex;gap:8px}
-.pl{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border-radius:14px;padding:5px 8px 5px 12px;color:#fff}
-.pl .n{font-family:Fredoka;font-size:19px}
-.pl .s{font-family:Fredoka;font-size:24px;font-weight:700;min-width:26px;text-align:center}
-.pl button{width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,.25);color:#fff;font-size:16px}
-.card{width:min(1080px,100%);background:var(--card);border-radius:28px;padding:24px 32px;box-shadow:0 10px 0 rgba(0,0,0,.25);text-align:center;min-height:560px}
-.h{font-family:Fredoka;font-size:28px;margin:0 0 6px}
+.players{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.pl{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border-radius:14px;padding:5px 8px 5px 12px;color:#fff;transition:.2s}
+.pl.hl{background:var(--yel);color:var(--ink)}
+.pl.out{opacity:.35}
+.pl .n{font-family:Fredoka;font-size:18px}
+.pl .s{font-family:Fredoka;font-size:23px;font-weight:700;min-width:24px;text-align:center}
+.pl button{width:25px;height:25px;border-radius:8px;background:rgba(255,255,255,.25);color:inherit;font-size:15px}
+.card{width:min(1100px,100%);background:var(--card);border-radius:28px;padding:22px 30px;box-shadow:0 10px 0 rgba(0,0,0,.25);text-align:center;min-height:560px}
+.h{font-family:Fredoka;font-size:29px;margin:0 0 6px}
 .sub{font-size:19px;color:var(--muted);margin:0 0 10px}
-.emoji{font-size:76px;line-height:1.1}
-.big{font-family:Fredoka;font-size:42px;font-weight:600;line-height:1.25;margin:10px auto;max-width:940px}
-.task{font-family:Fredoka;font-size:26px;min-height:36px;line-height:1.35;margin-top:8px}
-.task small{font-size:19px;color:var(--muted)}
-.count{font-family:Fredoka;font-weight:700;font-size:84px;color:var(--pink);height:96px;line-height:96px}
-.timer{font-family:Fredoka;font-size:42px;font-weight:700;color:var(--red);height:48px}
+.emoji{font-size:74px;line-height:1.1}
+.big{font-family:Fredoka;font-size:40px;font-weight:600;line-height:1.25;margin:10px auto;max-width:960px}
+.turn{font-family:Fredoka;font-size:28px;margin:8px 0;min-height:38px;line-height:1.3}
+.turn b{color:var(--acc)}
+.turn small,.small{font-size:20px;color:var(--muted)}
+.count{font-family:Fredoka;font-weight:700;font-size:84px;color:var(--acc);height:96px;line-height:96px}
+.timer{font-family:Fredoka;font-size:40px;font-weight:700;color:var(--red);height:46px}
 .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
 .btn{font-size:20px;padding:11px 20px;border-radius:15px;color:#fff;background:var(--ink);box-shadow:0 4px 0 rgba(0,0,0,.2)}
-.btn.y{background:var(--yel);color:var(--ink)}.btn.g{background:#eee7ef;color:var(--ink)}.btn.p{background:var(--pink)}.btn.t{background:var(--teal)}.btn.gr{background:var(--grn)}
-.btn:active{transform:translateY(2px)}
+.btn.y{background:var(--yel);color:var(--ink)}.btn.g{background:#e8ebef;color:var(--ink)}.btn.r{background:var(--red)}.btn.t{background:var(--grn)}.btn.b{background:var(--acc)}
+.btn:active{transform:translateY(2px)}.btn[disabled]{opacity:.35}
 .steps{display:flex;gap:6px;justify-content:center;margin-bottom:12px;flex-wrap:wrap}
 .steps button{background:var(--soft);color:var(--ink);font-size:16px;padding:6px 12px;border-radius:999px}
-.steps button.on{background:var(--pink);color:#fff}
-.opts{display:flex;gap:14px;justify-content:center;margin-top:8px}
+.steps button.on{background:var(--acc);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:980px;margin:8px auto}
+.qch{font-family:Fredoka;font-size:22px;background:#fff;border:3px solid #dfe6ec;border-radius:999px;padding:5px 15px;cursor:pointer}
+.qch.sel{border-color:var(--acc);background:var(--soft)}
+.fb{font-family:Fredoka;font-size:22px;min-height:30px}
+.q{display:flex;align-items:center;gap:12px;background:var(--soft);border-radius:14px;padding:8px 14px;margin:6px auto;max-width:980px;font-family:Fredoka;font-size:21px;text-align:left}
+.q .a{visibility:hidden;color:var(--grn);margin-left:auto;text-align:right}
+.q button{background:#fff;border-radius:10px;padding:4px 10px;font-size:15px;flex:none}
+.rule{font-family:Fredoka;font-size:23px;margin:7px auto;max-width:980px;background:var(--soft);border-radius:14px;padding:8px 14px;text-align:left;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rule .blank{display:inline-block;min-width:90px;border-bottom:3px solid var(--acc);text-align:center;color:var(--acc)}
+.rule .opts{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.rule .opts button{background:#fff;border:2px solid #d5dde2;border-radius:10px;padding:3px 10px;font-size:18px}
+.rule.ok{background:#d9f1ea}
+.story{max-width:920px;margin:6px auto;text-align:left;background:var(--soft2);border-radius:20px;padding:12px 22px}
+.story .ln{font-family:Fredoka;font-size:23px;line-height:1.5;opacity:.12;transition:.4s}
+.story .ln.on{opacity:1}
+.ip{color:var(--red);font-weight:700}
+.vcard{width:min(640px,94%);margin:8px auto;background:var(--ink);border-radius:26px;padding:16px 20px;color:#fff}
+.vcard .ve{font-size:80px;line-height:1.1}
+.vcard .vp{font-family:Fredoka;font-size:30px;line-height:1.3;margin-top:4px}
+.vcard .vp b{color:var(--yel)}
+.ans{font-family:Fredoka;font-size:28px;min-height:40px;margin-top:8px;color:var(--grn)}
+.ans b{color:var(--red)}
+.prog{font-size:17px;color:var(--muted)}
+.vote{display:flex;gap:20px;justify-content:center;margin-top:8px;font-family:Fredoka;font-size:24px;flex-wrap:wrap}
+.vote div{border-radius:18px;padding:10px 22px;color:#fff}
+/* setup */
+.modes{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin:16px 0}
+.mode{width:300px;border-radius:22px;padding:18px;background:var(--soft);border:4px solid transparent;cursor:pointer}
+.mode.on{border-color:var(--acc)}
+.mode .e{font-size:52px}.mode .t{font-family:Fredoka;font-size:24px}.mode .d{font-size:16px;color:var(--muted)}
+.names{display:flex;flex-direction:column;gap:8px;align-items:center;margin-top:8px}
+.nrow{display:flex;gap:8px;align-items:center}
+.nrow input{font-family:Fredoka;font-size:22px;border:none;border-bottom:3px solid #d5dde2;outline:none;width:240px;text-align:center;background:transparent;color:var(--ink)}
+.nrow .dot{width:16px;height:16px;border-radius:50%}
+.nrow button{background:none;font-size:20px;color:var(--muted)}
+.tplay{font-size:17px;color:var(--muted);margin-top:10px;display:flex;gap:8px;justify-content:center;align-items:center}
+.tplay input{width:20px;height:20px;accent-color:var(--grn)}
+.warn{color:#c0612b;font-size:16px;min-height:22px;margin-top:6px}
+.notes{display:none;width:min(1100px,100%);background:#FFF6C8;border-radius:16px;padding:12px 18px;margin-top:12px;font-size:16px;line-height:1.5;text-align:left}
+.notes.show{display:block}.nbtn{background:none;color:rgba(255,255,255,.55);font-size:15px;margin-top:10px}
+.hidden{display:none!important}
+.ludify-logo{height:48px;width:auto;background:#fff;border-radius:12px;padding:4px 10px;box-shadow:0 2px 8px rgba(0,0,0,.18);flex:none}
+
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;max-width:1040px;margin:10px auto 0}
+.bin{border-radius:18px;padding:10px;min-height:120px;cursor:pointer;border:3px dashed transparent;font-family:Fredoka;font-size:20px}
+.bin:hover{border-color:rgba(0,0,0,.2)}
+.bin .bt{font-size:23px}.bin .bs{font-size:16px;color:#555;font-family:Nunito}
+.bin .in b{color:var(--red)}
+
+.opts3{display:flex;gap:14px;justify-content:center;margin-top:8px;flex-wrap:wrap}
 .opt{border-radius:18px;padding:10px 22px;font-family:Fredoka;font-size:26px;color:#fff}
 .o1{background:var(--grn)}.o2{background:#F9A03F}.o3{background:var(--red)}
 .clues{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:10px 0}
 .clue{background:var(--soft);border-radius:16px;padding:10px 18px;font-family:Fredoka;font-size:26px}
-.reveal{font-family:Fredoka;font-size:34px;color:var(--pink);min-height:46px;margin-top:8px}
-.counter{font-family:Fredoka;font-size:72px;font-weight:700;color:var(--teal);line-height:1}
+.reveal{font-family:Fredoka;font-size:34px;color:var(--acc);min-height:46px;margin-top:8px}
+.counter{font-family:Fredoka;font-size:72px;font-weight:700;color:var(--acc);line-height:1}
 .counter small{font-size:24px;color:var(--muted)}
-.namebox{margin:14px auto;display:flex;gap:10px;justify-content:center;align-items:center;font-family:Fredoka;font-size:22px}
-.namebox input{font-family:Fredoka;font-size:22px;border:none;border-bottom:3px solid #ddd;outline:none;width:200px;text-align:center;background:transparent}
-.notes{display:none;width:min(1080px,100%);background:#FFF6C8;border-radius:16px;padding:12px 18px;margin-top:12px;font-size:16px;line-height:1.5;text-align:left}
-.notes.show{display:block}.nbtn{background:none;color:#c3a9c6;font-size:15px;margin-top:10px}
-.hidden{display:none!important}
-.ludify-logo{height:48px;width:auto;background:#fff;border-radius:12px;padding:4px 10px;box-shadow:0 2px 8px rgba(0,0,0,.18);flex:none}
+.cities{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:1000px;margin:8px auto}
+.city{border-radius:20px;padding:12px 16px;text-align:left}
+.city.m{background:#ffe9dd}.city.s{background:#e3f4e4}
+.city .ct{font-family:Fredoka;font-size:26px;margin-bottom:6px}
+.vs{display:flex;gap:18px;justify-content:center;align-items:center;flex-wrap:wrap;margin:10px 0}
+.vs .side{background:var(--soft);border-radius:22px;padding:12px 26px;min-width:240px;font-family:Fredoka;font-size:28px}
+.vs .side .e{font-size:64px;line-height:1.1}
+.vs .x{font-family:Fredoka;font-size:34px;color:var(--acc)}
+.adj{display:inline-block;background:var(--ink);color:var(--yel);font-family:Fredoka;font-size:34px;border-radius:16px;padding:6px 22px}
+.fix{font-family:Fredoka;font-size:34px;background:#ffe9eb;border-radius:18px;padding:12px 22px;display:inline-block;margin:10px 0}
+.bank{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:960px;margin:8px auto 0}
+.bank span{font-family:Fredoka;font-size:19px;background:var(--soft);border-radius:999px;padding:4px 12px}
+.side.on{outline:4px solid var(--acc)}
+.side .c{font-size:40px;color:var(--acc);font-weight:700}
+
 </style>
 </head>
 <body>
@@ -58,169 +120,370 @@ button{font-family:Fredoka,sans-serif;cursor:pointer;border:none}
   <div class="title">Looking <span>Good</span></div>
   <div class="tabs hidden" id="tabs">
     <button data-t="cover" class="on">A · Cover page</button>
-    <button data-t="warm">B · 9.1 warm-up</button>
+    <button data-t="vocab">B · Vocabulary</button>
+    <button data-t="gram">C · Grammar Detective</button>
+    <button data-t="speak">D · Speaking</button>
   </div>
-  <div class="score hidden" id="score">
-    <div class="pl"><span class="n" id="sName">Student</span><button onclick="pts(0,-1)">−</button><span class="s" id="s0">0</span><button onclick="pts(0,1)">+</button></div>
-    <div class="pl"><span class="n">Teacher</span><button onclick="pts(1,-1)">−</button><span class="s" id="s1">0</span><button onclick="pts(1,1)">+</button></div>
-  </div>
+  <div class="players" id="players"></div>
 </div>
 
-<!-- START -->
-<div class="card" id="start">
-  <div class="emoji">🪞✨</div>
-  <div class="big">How important is it to look good?</div>
-  <div class="namebox">Student's name: <input id="nameIn" placeholder="Name" spellcheck="false"></div>
-  <div class="row"><button class="btn y" onclick="begin()">Let's start ➜</button></div>
+<!-- SETUP -->
+<div class="card" id="setup">
+  <p class="h">Who is participating?</p>
+  <div class="modes">
+    <div class="mode on" id="mVip" onclick="setMode(1)"><div class="e">🙋🧑‍🏫</div><div class="t">1 student + teacher</div><div class="d">VIP: student vs. teacher</div></div>
+    <div class="mode" id="mGrp" onclick="setMode(2)"><div class="e">🙋🙋🙋</div><div class="t">A group</div><div class="d">2 to 4 students: competition!</div></div>
+  </div>
+  <div class="names" id="names"></div>
+  <div class="row" id="addRow"><button class="btn g" onclick="addStudent()">➕ Add a student</button></div>
+  <div class="tplay hidden" id="tplayRow"><input type="checkbox" id="tplay"> <label for="tplay">The teacher plays too</label></div>
+  <div class="warn" id="warn"></div>
+  <div class="row"><button class="btn y" onclick="start()">Let's go ➜</button></div>
 </div>
+
 
 <!-- A · COVER -->
 <div class="card hidden" id="cover">
   <div class="steps" id="csteps"></div>
-
   <div class="cs" data-s="1">
     <p class="h">💆 Would you try it?</p>
     <div class="emoji" id="tEm"></div>
     <div class="big" id="tTxt"></div>
-    <div class="opts"><div class="opt o1">✅ Yes!</div><div class="opt o2">🤔 Maybe</div><div class="opt o3">🙅 No way!</div></div>
+    <div class="opts3"><div class="opt o1">☝️ Yes!</div><div class="opt o2">✌️ Maybe</div><div class="opt o3">🤟 No way!</div></div>
     <div class="count" id="tCount"></div>
-    <div class="task" id="tTask"></div>
+    <div class="turn" id="tTask"></div>
     <div class="row">
       <button class="btn" onclick="tCountdown()">3-2-1 Show!</button>
       <button class="btn y" onclick="tWhy()">💬 Why?</button>
       <button class="btn g" onclick="tNext()">Next ➜</button>
     </div>
   </div>
-
   <div class="cs hidden" data-s="2">
     <p class="h">🕵️ First impressions</p>
     <p class="sub">Look at the clues. Who is this person? What's their job? What are they like?</p>
     <div class="emoji" id="fEm"></div>
     <div class="clues" id="fClues"></div>
-    <div class="task" id="fTask"></div>
+    <div class="turn" id="fTask"></div>
     <div class="reveal" id="fRev"></div>
     <div class="row">
-      <button class="btn p" onclick="fReveal()">🎭 The truth!</button>
+      <button class="btn b" onclick="fReveal()">🎭 The truth!</button>
       <button class="btn g" onclick="fNext()">Next person ➜</button>
     </div>
   </div>
-
   <div class="cs hidden" data-s="3">
     <p class="h">📖 The big question</p>
     <div class="emoji">📕👀</div>
     <div class="big">"You can't judge a book by its cover."</div>
-    <div class="task" id="qTask">What does it mean? Do you agree?</div>
+    <div class="turn" id="qTask"></div>
     <div class="timer" id="qTimer"></div>
-    <div class="row"><button class="btn y" onclick="qNext()">❓ Next question</button><button class="btn g" onclick="timer('qTimer',60)">⏱ 60s</button></div>
+    <div class="row"><button class="btn y" onclick="qNext()">🎯 Next question</button><button class="btn g" onclick="timer('qTimer',60)">⏱ 60s</button></div>
   </div>
-
-  <div class="row" style="margin-top:18px">
-    <button class="btn g" onclick="cgo(cstep-1)">⟵ Back</button>
-    <button class="btn p" onclick="cgo(cstep+1)">Next part ➜</button>
+  <div class="row" style="margin-top:16px">
+    <button class="btn g" onclick="CS.go(CS.n-1)">⟵ Back</button>
+    <button class="btn b" onclick="CS.go(CS.n+1)">Next part ➜</button>
   </div>
 </div>
 
-<!-- B · WARM-UP -->
-<div class="card hidden" id="warm">
+<!-- B · VOCABULARY -->
+<div class="card hidden" id="vocab">
   <div id="wGame">
     <p class="h">👗 Dress the job!</p>
     <p class="sub" id="wRound"></p>
-    <div class="task" id="wWho"></div>
+    <div class="turn" id="wWho"></div>
     <div class="emoji" id="wEm"></div>
     <div class="big" id="wJob"></div>
     <div class="counter" id="wCnt">0 <small>items</small></div>
     <div class="timer" id="wTimer"></div>
-    <div class="task" id="wTask"></div>
+    <div class="turn" id="wTask" style="font-size:24px"></div>
     <div class="row">
       <button class="btn y" onclick="wGo()">⏱ Go! (45s)</button>
       <button class="btn t" onclick="wAdd(1)">+1 item</button>
+      <button class="btn b" onclick="wAdd(2)">⭐ +2 accessory</button>
       <button class="btn g" onclick="wAdd(-1)">−1</button>
-      <button class="btn p" onclick="wWhy()">💬 Explain one choice</button>
       <button class="btn" onclick="wNext()">Next job ➜</button>
     </div>
+    <div class="bank" id="accBank"></div>
   </div>
   <div id="wBridge" class="hidden">
     <div class="emoji">🪞👀</div>
-    <div class="big">Now look at yourself!</div>
-    <div class="task">What are you wearing right now? Name <b>everything</b>, from head to toe.<br><small>Is there a dress code at your work or school?</small></div>
+    <div class="big" id="wWin"></div>
+    <div class="turn">Now look at yourselves! What are you wearing right now?<br><small>Is there a dress code at your work or school?</small></div>
+    <div class="row"><button class="btn y" onclick="wInit()">↺ Play again</button></div>
   </div>
 </div>
 
+<!-- C · GRAMMAR DETECTIVE -->
+<div class="card hidden" id="gram">
+  <div class="steps" id="gsteps"></div>
+  <div class="gs" data-s="1">
+    <p class="h">💼 Ana's new job</p>
+    <p class="sub">Ana left her job at a bank in São Paulo. Now she works at a startup in Florianópolis. Read her message, line by line.</p>
+    <div class="story" id="story"></div>
+    <div class="row"><button class="btn t" id="stBtn" onclick="stNext()">▶ Next line</button><button class="btn g" onclick="stReset()">↺ Again</button></div>
+    <p class="sub" style="margin-top:8px">Which job is better for <u>you</u>? Why? 🤔</p>
+  </div>
+  <div class="gs hidden" data-s="2">
+    <p class="h">🗂️ Sort the clues</p>
+    <p class="sub">How do we compare these adjectives? Click a word, then a box.</p>
+    <div class="chips" id="gchips"></div>
+    <div class="fb" id="gFb"></div>
+    <div class="bins" id="gbins"></div>
+  </div>
+  <div class="gs hidden" data-s="3">
+    <p class="h">🔍 Look closer</p>
+    <div id="ccq"></div>
+  </div>
+  <div class="gs hidden" data-s="4">
+    <p class="h">📏 Build the rule</p>
+    <p class="sub">Choose the right option to complete each rule.</p>
+    <div id="rules"></div>
+    <div class="fb" id="rFb"></div>
+  </div>
+  <div class="gs hidden" data-s="5">
+    <p class="h">⚖️ This or that?</p>
+    <div class="turn" id="dWho"></div>
+    <div id="dCard"></div>
+    <div class="turn" id="dTask" style="font-size:24px"></div>
+    <div class="timer" id="dTimer"></div>
+    <div class="row">
+      <button class="btn y" onclick="dNew()">🎲 New card</button>
+      <button class="btn b" onclick="dReveal()">👀 Answer</button>
+      <button class="btn t" onclick="dOk()">✅ Correct! +1</button>
+    </div>
+  </div>
+  <div class="row" style="margin-top:16px">
+    <button class="btn g" onclick="GS.go(GS.n-1)">⟵ Back</button>
+    <button class="btn b" onclick="GS.go(GS.n+1)">Next step ➜</button>
+  </div>
+</div>
+
+<!-- D · SPEAKING -->
+<div class="card hidden" id="speak">
+  <p class="h">🛍️ Store Wars</p>
+  <p class="sub" id="bRound"></p>
+  <div class="turn" id="bCat"></div>
+  <div class="vs">
+    <div class="side" id="bA"><div class="e">🏬</div><div id="bAn"></div><div class="c" id="bAc">0</div></div>
+    <div class="x">VS</div>
+    <div class="side" id="bB"><div class="e">🏪</div><div id="bBn"></div><div class="c" id="bBc">0</div></div>
+  </div>
+  <div class="turn" id="bTask" style="font-size:24px"></div>
+  <div class="timer" id="bTimer"></div>
+  <div class="row">
+    <button class="btn y" onclick="bTurn(0)">🎙️ Left speaks (45s)</button>
+    <button class="btn y" onclick="bTurn(1)">🎙️ Right speaks (45s)</button>
+    <button class="btn t" onclick="bComp()">+1 comparative</button>
+    <button class="btn r" onclick="bWinner()">🏆 Winner</button>
+    <button class="btn" onclick="bNext()">Next battle ➜</button>
+  </div>
+  <div class="bank" id="adjBank"></div>
+</div>
+
+
 <button class="nbtn hidden" id="nbtn" onclick="document.getElementById('notes').classList.toggle('show')">notas do professor</button>
 <div class="notes" id="notes">
-<b>A · Cover page (10–12 min). Deixe a foto de abertura da unidade aberta no livro (o homem fazendo facial).</b> Comece pelo Start Speaking A no próprio livro: o que está acontecendo na foto? Depois:<br>
-<b>1. Would you try it? (4 min):</b> cobre o Start Speaking B (o quanto ele se importa com a aparência). Aparece um "cuidado com a aparência". Vocês dois escolhem em segredo Yes / Maybe / No way. <b>Antes</b> de mostrar, ele adivinha a SUA resposta e você adivinha a dele; mostrem no 3-2-1 (1, 2 ou 3 dedos). Acertou = +1. Depois o <b>Why?</b> é dele: ele justifica e você provoca.<br>
-<b>2. First impressions (4 min):</b> aparecem 3 pistas de aparência de uma pessoa. Ele "julga": profissão, personalidade, hobbies. A revelação quebra a expectativa, e é aí que o ditado ganha sentido. Pergunte <i>"Were you right? Why did you think that?"</i>.<br>
-<b>3. The big question (3 min):</b> o ditado da unidade (o guia sugere ele como introdução do tema). 4 perguntas sorteadas; ele fala, você só pergunta.<br><br>
-<b>B · 9.1 warm-up: Dress the job! (6–8 min).</b> É a versão-jogo do "quantas palavras de roupa você sabe?" que o guia sugere pra abrir o vocabulário. Aparece um trabalho/situação. Ele tem 45s pra "vestir" a pessoa, falando o máximo de roupas e acessórios; você clica +1 em cada item. Item = 1 ponto no placar dele (lance no final da rodada). Depois ele explica uma escolha (<i>"Why a tie?"</i>). Na 3ª carta, <b>você</b> joga, pra ele ter um placar pra bater. <b>Não corrija nem ensine palavras agora</b>: anote as que ele quis e não sabia (scarf? bracelet? earrings? belt?) e mostre que elas estão no 1A. A ponte ("what are you wearing right now?") é exatamente a pergunta do 1A.
+<b>Quem joga:</b> "1 student + teacher" (VIP: você entra como jogador) ou "A group" com os nomes (2 a 4). Marque "The teacher plays too" se quiser jogar com o grupo. A vez de falar percorre todos antes de repetir alguém.<br><br>
+<b>A · Cover page (10–12 min). Deixe a foto de abertura da unidade aberta no livro (o homem fazendo facial).</b> Comece pelo Start Speaking A no livro: o que está acontecendo na foto?<br>
+<b>1. Would you try it? (4 min):</b> cobre o Start Speaking B. Aparece um cuidado com a aparência e todos escolhem em segredo. Antes do 3-2-1, o jogador destacado adivinha: no VIP, a resposta do outro; no grupo, o que a maioria vai escolher. Acertou = +1. Mostram 1, 2 ou 3 dedos. O <b>Why?</b> sorteia quem justifica.<br>
+<b>2. First impressions (4 min):</b> 3 pistas de aparência. O jogador destacado "julga" primeiro (profissão, personalidade); os outros concordam ou discordam. Quem chegar mais perto da revelação ganha +1 (você decide). A revelação quebra a expectativa e prepara o ditado.<br>
+<b>3. The big question (3 min):</b> o ditado da unidade (Start Speaking C). Cada clique sorteia uma pessoa e uma pergunta.<br><br>
+<b>B · Vocabulary: Dress the job! (8 min). Use depois do 1A</b> (as palavras de acessórios já foram vistas). Cada um, na vez, tem 45s para "vestir" a pessoa da carta, da cabeça aos pés. Você clica <b>+1</b> por roupa e <b>⭐ +2</b> por acessório do 1A (belt, bracelet, earrings, gloves, necklace, scarf, sneakers, socks, sunglasses, tie). Os pontos vão para o placar ao passar para o próximo. No VIP vocês alternam. A tela final faz a ponte pro 1C ("what are you wearing?").<br><br>
+<b>C · Grammar Detective: comparative adjectives (12–15 min). Antes do 3A.</b><br>
+<b>1 ·</b> a mensagem da Ana compara o emprego antigo e o novo (no espírito do e-mail do Mike no 2A, mas com outro contexto). Peça reação.<br>
+<b>2 ·</b> classificação: -er, -y → -ier, more/less + adjetivo, irregular. Ao acertar, aparece a forma comparativa. Erro? Pergunte <i>"Can you say 'expensiver'?"</i>.<br>
+<b>3 ·</b> perguntas de conceito, incluindo os erros do Accuracy check (<i>more cheaper</i>).<br>
+<b>4 ·</b> eles montam a regra; depois confiram no 3A (1 than · 2 less formal, more modern · 3 better, worse). O 3B (p. 137) pode ir para casa.<br>
+<b>5 · This or that?:</b> duas coisas + um adjetivo. O jogador compara e dá a opinião dele (<i>"Sneakers are more comfortable than formal shoes"</i>). Cerca de 1 em 3 cartas é "Fix it!". Correto = +1.<br><br>
+<b>D · Speaking: Store Wars (12–15 min). É o exercício 4 do livro.</b> Sorteia-se uma categoria (roupas, tênis, eletrônicos…) e dois jogadores. Cada um escolhe uma loja <b>real</b> que conhece e tem 45s para defender que a loja dele é melhor, usando comparativos (o banco de adjetivos fica na tela). Clique <b>+1 comparative</b> a cada comparativo correto de quem está falando. 🏆 Winner: quem fez mais comparativos corretos ganha +2 (se o grupo preferir, os outros votam). No VIP vocês dois batalham; segure seu nível para ele ter chance. Depois de 2–3 batalhas, abra a discussão do livro: que lojas eles realmente preferem e por quê.
+
 </div>
 
 <script>
+const TABS=['cover','vocab','gram','speak'];
+
 const $=id=>document.getElementById(id);
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const sc=[0,0];function pts(i,d){sc[i]=Math.max(0,sc[i]+d);$('s'+i).textContent=sc[i]}
-const timers={};function timer(id,s){clearInterval(timers[id]);let t=s;$(id).textContent=t;timers[id]=setInterval(()=>{t--;$(id).textContent=t>0?t:'⏰';if(t<=0){clearInterval(timers[id]);if(id==='wTimer')wEnd()}},1000)}
-function stopT(id){clearInterval(timers[id]);$(id).textContent=''}
-try{const n=localStorage.getItem('vip-student-name');if(n)$('nameIn').value=n}catch(e){}
-const stu=()=>$('sName').textContent;
-function begin(){const n=$('nameIn').value.trim()||'Student';$('sName').textContent=n;try{localStorage.setItem('vip-student-name',n)}catch(e){}
-  ['start'].forEach(x=>$(x).classList.add('hidden'));['tabs','score','nbtn'].forEach(x=>$(x).classList.remove('hidden'));showTab('cover');cgo(1);tRender();fRender();wInit()}
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const COLORS=['#FFC857','#A8DADC','#F4A261','#C3B1E1'];
+let mode=1,studs=[''];
+function setMode(m){keep();mode=m;$('mVip').classList.toggle('on',m===1);$('mGrp').classList.toggle('on',m===2);
+  if(m===1)studs=[studs[0]||''];else if(studs.length<2)studs=[studs[0]||'',''];renderNames()}
+function renderNames(){keep();$('names').innerHTML=studs.map((n,i)=>`<div class="nrow"><span class="dot" style="background:${COLORS[i]}"></span><input id="nm${i}" placeholder="Student ${i+1}'s name" value="${esc(n)}" spellcheck="false">${mode===2&&studs.length>2?`<button onclick="rmStudent(${i})" title="remove">✕</button>`:''}</div>`).join('');
+  $('addRow').classList.toggle('hidden',mode===1||studs.length>=4);$('tplayRow').classList.toggle('hidden',mode===1);$('warn').textContent=''}
+function keep(){studs=studs.map((n,i)=>$('nm'+i)?$('nm'+i).value:n)}
+function addStudent(){keep();if(studs.length<4){studs.push('');renderNames()}}
+function rmStudent(i){keep();studs.splice(i,1);renderNames()}
+renderNames();
+let P=[],S=[],teacherIdx=-1;
+const VIP=()=>mode===1;
+function start(){keep();const names=studs.map((n,i)=>n.trim()||('Student '+(i+1)));
+  if(mode===2&&names.length<2){$('warn').textContent='Add at least 2 students for a group.';return}
+  P=names.slice();teacherIdx=-1;
+  if(mode===1||$('tplay').checked){teacherIdx=P.length;P.push('Teacher')}
+  S=P.map(()=>0);
+  $('players').innerHTML=P.map((n,i)=>`<div class="pl" id="p${i}" style="box-shadow:inset 0 -4px 0 ${i===teacherIdx?'#fff':COLORS[i]}"><span class="n">${esc(n)}</span><button onclick="pts(${i},-1)">−</button><span class="s" id="s${i}">0</span><button onclick="pts(${i},1)">+</button></div>`).join('');
+  $('setup').classList.add('hidden');$('tabs').classList.remove('hidden');$('nbtn').classList.remove('hidden');
+  INIT();showTab(TABS[0])}
+function pts(i,d){if(i<0||i>=P.length)return;S[i]=Math.max(0,S[i]+d);$('s'+i).textContent=S[i]}
+function hl(arr){document.querySelectorAll('.pl').forEach((p,k)=>p.classList.toggle('hl',arr.includes(k)))}
+function outs(arr){document.querySelectorAll('.pl').forEach((p,k)=>p.classList.toggle('out',arr.includes(k)))}
+const students=()=>P.map((_,i)=>i).filter(i=>i!==teacherIdx);
+/* fair rotation: everyone once before repeating, never twice in a row */
+function makeTurns(pool){let q=[],last=-1;const src=()=>pool?pool():P.map((_,i)=>i);return{next(){if(!q.length){q=shuffle(src());if(q.length>1&&q[0]===last)q.push(q.shift())}last=q.shift();return last}}}
+function spinTo(target,done){let k=0;const n=P.length;const iv=setInterval(()=>{hl([k%n]);k++;if(k>8){clearInterval(iv);hl([target]);done&&done()}},110)}
+const timers={};
+function timer(id,secs,end){clearInterval(timers[id]);let t=secs;$(id).textContent=t;timers[id]=setInterval(()=>{t--;$(id).textContent=t>0?t:'⏰';if(t<=0){clearInterval(timers[id]);end&&end()}},1000)}
+function stopTimer(id){clearInterval(timers[id]);if($(id))$(id).textContent=''}
+function countdown(id,final,done){let n=3;$(id).textContent=n;const iv=setInterval(()=>{n--;if(n>0)$(id).textContent=n;else{clearInterval(iv);$(id).textContent=final;done&&done()}},800)}
+const leaders=()=>{const b=Math.max(...S);return P.filter((_,i)=>S[i]===b)};
+/* steppers */
+function stepper(boxId,cls,labels,onGo){const st={n:1};$(boxId).innerHTML=labels.map((s,i)=>`<button data-i="${i+1}">${s}</button>`).join('');
+  $(boxId).querySelectorAll('button').forEach(b=>b.onclick=()=>st.go(+b.dataset.i));
+  st.go=n=>{st.n=Math.max(1,Math.min(labels.length,n));document.querySelectorAll('.'+cls).forEach(s=>s.classList.toggle('hidden',+s.dataset.s!==st.n));
+    $(boxId).querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i+1===st.n));hl([]);onGo&&onGo(st.n)};return st}
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>showTab(b.dataset.t));
-function showTab(t){document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x.dataset.t===t));$('cover').classList.toggle('hidden',t!=='cover');$('warm').classList.toggle('hidden',t!=='warm')}
+function showTab(t){document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x.dataset.t===t));
+  TABS.forEach(k=>$(k).classList.toggle('hidden',k!==t));hl([]);outs([]);if(window.ONTAB)ONTAB(t)}
+/* reusable: CCQ list + rule builder + sorter */
+function ccq(boxId,list){$(boxId).innerHTML=list.map((q,i)=>`<div class="q">❓ <span>${q[0]}</span><span class="a" id="${boxId}a${i}">${q[1]}</span><button onclick="document.getElementById('${boxId}a${i}').style.visibility='visible'">answer</button></div>`).join('')}
+function rules(boxId,fbId,list,doneMsg){let done={};$(fbId).textContent='';
+  $(boxId).innerHTML=list.map((r,i)=>`<div class="rule" id="${boxId}r${i}"><span>${r[0]}</span><span class="blank" id="${boxId}b${i}">?</span><span class="opts">${r[1].map((o,k)=>`<button data-i="${i}" data-k="${k}">${o}</button>`).join('')}</span>${r[3]?`<span>${r[3]}</span>`:''}</div>`).join('');
+  $(boxId).querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,k=+b.dataset.k,r=list[i];
+    if(k===r[2]){done[i]=1;$(boxId+'b'+i).textContent=r[1][k];$(boxId+'r'+i).classList.add('ok');$(fbId).innerHTML=Object.keys(done).length===list.length?`<span style="color:var(--grn)">${doneMsg}</span>`:''}
+    else $(fbId).innerHTML=`<span style="color:var(--red)">❌ Not "${r[1][k]}". Look at the examples again!</span>`})}
+function sorter(chipsId,binsId,fbId,words,bins,wrongMsg){let sel=null,done={};const order=shuffle(words.map((_,i)=>i));
+  $(binsId).innerHTML=bins.map((b,i)=>`<div class="bin" data-b="${i}" style="background:${b.c}"><div class="bt">${b.t}</div><div class="bs">${b.s||''}</div><div class="in" id="${binsId}i${i}"></div></div>`).join('');
+  $(binsId).querySelectorAll('.bin').forEach(el=>el.onclick=()=>{const bi=+el.dataset.b;if(sel===null){$(fbId).innerHTML='<span style="color:var(--muted)">First click a word, then a box.</span>';return}
+    const w=words[sel];if(w[1]===bi){done[sel]=1;$(fbId).innerHTML=`<span style="color:var(--grn)">✅ Yes! "${w[0]}"${w[2]?' → '+w[2]:''}</span>`}else $(fbId).innerHTML=`<span style="color:var(--red)">${wrongMsg(w[0])}</span>`;sel=null;render()});
+  function render(){const left=order.filter(i=>!done[i]);
+    $(chipsId).innerHTML=left.map(i=>`<span class="qch ${sel===i?'sel':''}" data-i="${i}">${words[i][0]}</span>`).join('')||'<div class="fb" style="color:var(--grn)">🎉 All sorted! What patterns do you see?</div>';
+    $(chipsId).querySelectorAll('.qch').forEach(c=>c.onclick=()=>{sel=+c.dataset.i;$(fbId).textContent='';render()});
+    bins.forEach((_,bi)=>$(binsId+'i'+bi).innerHTML=Object.keys(done).filter(i=>words[i][1]===bi).map(i=>words[i][2]?`${words[i][0]} → <b>${words[i][2]}</b>`:words[i][0]).join('<br>'))}
+  render()}
 
-/* ===== cover ===== */
-const CST=['1 · Would you try it?','2 · First impressions','3 · The big question'];let cstep=1;
-$('csteps').innerHTML=CST.map((s,i)=>`<button id="cb${i+1}" onclick="cgo(${i+1})">${s}</button>`).join('');
-function cgo(n){cstep=Math.max(1,Math.min(3,n));document.querySelectorAll('.cs').forEach(s=>s.classList.toggle('hidden',+s.dataset.s!==cstep));CST.forEach((_,i)=>$('cb'+(i+1)).classList.toggle('on',i+1===cstep))}
 
+/* ===== A · cover ===== */
+const CS=stepper('csteps','cs',['1 · Would you try it?','2 · First impressions','3 · The big question'],n=>{if(n===1&&tWho>=0)hl([tWho]);if(n===2&&fWho>=0)hl([fWho])});
 const TRY=[
  {e:'💆‍♂️',t:'A facial at a spa'},{e:'💅',t:'A manicure (for men too!)'},{e:'💇',t:'Dyeing your hair blue or pink'},
  {e:'⏰',t:'Spending one hour getting ready every morning'},{e:'🖋️',img:'img/tattoo.jpg',t:'A big tattoo on your arm'},{e:'🧴',t:'A perfume that costs R$1,000'},
  {e:'🧔',t:'Growing a long beard (or asking your partner to)'},{e:'🕶️',t:'Wearing sunglasses inside a shopping mall'},
  {e:'👟',img:'img/hoodie.jpg',t:'Waiting in line all night for limited-edition sneakers'},{e:'🤳',t:'Using a beauty filter on every photo'}];
-let tDeck=[],tI=0;
-function tRender(){if(!tDeck.length)tDeck=shuffle(TRY);const c=tDeck[tI];$('tEm').textContent=c.e;$('tTxt').textContent=c.t;$('tCount').textContent='';
-  $('tTask').innerHTML=`Choose in secret: yes, maybe or no way? 🤫<br><small>${stu()}, guess the teacher's answer first. Then the teacher guesses yours!</small>`}
-function tCountdown(){let n=3;$('tCount').textContent=n;const iv=setInterval(()=>{n--;if(n>0)$('tCount').textContent=n;else{clearInterval(iv);$('tCount').textContent='☝️ ✌️ 🤟';$('tTask').innerHTML='1 = yes · 2 = maybe · 3 = no way<br><small>Right guess = +1</small>'}},800)}
+let tDeck=[],tI=0,tTurns,tWho=-1;
+function tInit(){tDeck=shuffle(TRY);tI=0;tTurns=makeTurns();tRender()}
+function tRender(){const c=tDeck[tI];tWho=tTurns.next();hl([tWho]);
+  $('tEm').innerHTML=c.img?`<img src="${c.img}" alt="" style="height:200px;border-radius:18px">`:c.e;$('tTxt').textContent=c.t;$('tCount').textContent='';
+  const other=P.length===2?P[1-tWho]:'';
+  $('tTask').innerHTML=`Everybody: choose in secret! 🤫<br><small><b>${esc(P[tWho])}</b>, guess first: ${P.length===2?`what will ${esc(other)} choose?`:'what will most people choose?'}</small>`}
+function tCountdown(){countdown('tCount','☝️ ✌️ 🤟',()=>{$('tTask').innerHTML='1 = yes · 2 = maybe · 3 = no way<br><small>Right guess = +1</small>'})}
 const WHY=['Why? / Why not?','Do you know someone who does this?','Is it more important for men or women? Why?','Would you do it for a special day? Which day?','Was this normal 20 years ago?'];
-function tWhy(){$('tTask').innerHTML=`<small>${stu()}:</small><br>💬 ${WHY[Math.floor(Math.random()*WHY.length)]}`}
+let whyTurns;
+function tWhy(){if(!whyTurns)whyTurns=makeTurns();const s=whyTurns.next();spinTo(s,()=>{$('tTask').innerHTML=`<b>${esc(P[s])}</b>: 💬 ${pick(WHY)}`})}
 function tNext(){tI=(tI+1)%tDeck.length;tRender()}
-
 const FIRST=[
- {e:'👔',img:'img/suit.jpg',c:['an expensive suit','a serious face','a gold watch'],r:'He\'s a clown at children\'s parties! 🤡'},
+ {img:'img/suit.jpg',c:['an expensive suit','a serious face','a gold watch'],r:'He\'s a clown at children\'s parties! 🤡'},
  {e:'🖋️',c:['tattoos on both arms','a leather jacket','black boots'],r:'She\'s a pediatric nurse, and kids love her! 👩‍⚕️'},
- {e:'👓',img:'img/glasses.jpg',c:['big glasses','an old sweater','a backpack full of books'],r:'He\'s a famous DJ in Ibiza! 🎧'},
+ {img:'img/glasses.jpg',c:['big glasses','an old sweater','a backpack full of books'],r:'He\'s a famous DJ in Ibiza! 🎧'},
  {e:'👟',c:['sweatpants','a baseball cap','old sneakers'],r:'He\'s a millionaire with three companies! 💰'},
- {e:'🎀',img:'img/pink.jpg',c:['a pink dress','pearl earrings','a small handbag'],r:'She\'s a professional boxer: national champion! 🥊'},
- {e:'🧥',img:'img/coat.jpg',c:['a long black coat','dark sunglasses','no smile'],r:'She\'s a primary school teacher who sings in a choir! 🎶'}];
-let fDeck=[],fI=0;
-function fRender(){if(!fDeck.length){fDeck=shuffle(FIRST);fDeck.sort((a,b)=>(b.img?1:0)-(a.img?1:0))}const c=fDeck[fI];$('fEm').innerHTML=c.img?`<img src="${c.img}" alt="" style="height:240px;border-radius:18px;box-shadow:0 6px 16px rgba(0,0,0,.18)">`:'🧍 '+c.e;$('fClues').innerHTML=c.c.map(x=>`<div class="clue">${x}</div>`).join('');
-  $('fRev').textContent='';$('fTask').innerHTML=`${stu()}: What's this person's job? What are they like?<br><small>"I think he/she is a… because…"</small>`}
-function fReveal(){$('fRev').textContent=fDeck[fI].r;$('fTask').innerHTML='Were you right? Why did you think that? 🤔'}
+ {img:'img/pink.jpg',c:['a pink dress','pearl earrings','a small handbag'],r:'She\'s a professional boxer: national champion! 🥊'},
+ {img:'img/coat.jpg',c:['a long black coat','dark sunglasses','no smile'],r:'She\'s a primary school teacher who sings in a choir! 🎶'}];
+let fDeck=[],fI=0,fTurns,fWho=-1;
+function fInit(){fDeck=shuffle(FIRST);fDeck.sort((a,b)=>(b.img?1:0)-(a.img?1:0));fI=0;fTurns=makeTurns();fRender()}
+function fRender(){const c=fDeck[fI];fWho=fTurns.next();
+  $('fEm').innerHTML=c.img?`<img src="${c.img}" alt="" style="height:240px;border-radius:18px;box-shadow:0 6px 16px rgba(0,0,0,.18)">`:'🧍 '+c.e;
+  $('fClues').innerHTML=c.c.map(x=>`<div class="clue">${x}</div>`).join('');$('fRev').textContent='';
+  $('fTask').innerHTML=`<b>${esc(P[fWho])}</b> first: what's this person's job? What are they like?<br><small>"I think he/she is a… because…" · Then everybody else!</small>`;if(CS.n===2)hl([fWho])}
+function fReveal(){$('fRev').textContent=fDeck[fI].r;$('fTask').innerHTML='Who was closest? (+1) Why did you think that? 🤔'}
 function fNext(){fI=(fI+1)%fDeck.length;fRender()}
+const BQ=['What does it mean? Do you agree?','Has someone ever judged you by your clothes or looks? What happened?','Did you ever have a wrong first impression of someone?','Do people judge others by their looks more today, with social media?','At work, are clothes important? Why (not)?','Do you keep any photos of yourself on your phone that you love? Why?'];
+let qDeck=[],qTurns;
+function qInit(){qDeck=shuffle(BQ);qTurns=makeTurns();$('qTask').innerHTML='Click 🎯 to choose who answers first!'}
+function qNext(){stopTimer('qTimer');if(!qDeck.length)qDeck=shuffle(BQ);const q=qDeck.pop(),s=qTurns.next();spinTo(s,()=>{$('qTask').innerHTML=`<b>${esc(P[s])}</b>: ${q}`})}
 
-const BQ=['What does it mean? Do you agree?','Has someone ever judged you by your clothes or looks? What happened?','Did you ever have a wrong first impression of someone?','Do people judge others by their looks more today, with social media?','At work, are clothes important? Why (not)?'];
-let qI=0;function qNext(){qI=(qI+1)%BQ.length;$('qTask').textContent=BQ[qI];stopT('qTimer')}
-
-/* ===== warm-up ===== */
+/* ===== B · vocabulary ===== */
+const ACC=['belt','bracelet','earrings','gloves','necklace','scarf','sneakers','socks','sunglasses','tie'];
 const JOBS=[
  {e:'🏦',j:'A bank manager on Monday morning'},{e:'🏄',j:'A surf instructor in Florianópolis'},
  {e:'💻',j:'A programmer at a cool tech startup'},{e:'💒',j:'A guest at a fancy wedding'},
  {e:'📺',j:'A TV news presenter'},{e:'⛷️',j:'A ski instructor in the Andes'},
  {e:'🎸',j:'A rock star on stage'},{e:'👨‍🍳',j:'A chef at a famous restaurant'}];
-let wDeck=[],wI=0,wCount=0,wRounds=4;
-const wPlayer=i=>i===2?'Teacher':stu();
-function wInit(){wDeck=shuffle(JOBS).slice(0,wRounds);wI=0;$('wGame').classList.remove('hidden');$('wBridge').classList.add('hidden');wRender()}
-function wRender(){const c=wDeck[wI];wCount=0;$('wCnt').innerHTML='0 <small>items</small>';stopT('wTimer');
+let wDeck=[],wI=0,wCount=0,wOrder=[],wDone=false;
+function wInit(){wOrder=shuffle(P.map((_,i)=>i));if(wOrder.length<3)wOrder=wOrder.concat(shuffle(wOrder));wDeck=shuffle(JOBS).slice(0,wOrder.length);wI=0;
+  $('accBank').innerHTML=ACC.map(a=>`<span>${a}</span>`).join('');$('wGame').classList.remove('hidden');$('wBridge').classList.add('hidden');wRender()}
+function wRender(){const c=wDeck[wI],who=wOrder[wI];wCount=0;wDone=false;$('wCnt').innerHTML='0 <small>points</small>';stopTimer('wTimer');hl([who]);
   $('wRound').textContent=`Job ${wI+1} / ${wDeck.length}`;$('wEm').textContent=c.e;$('wJob').textContent=c.j;
-  $('wWho').innerHTML=wI===2?'🧑‍🏫 <b>Teacher\'s turn!</b> Can the teacher beat you?':`🙋 <b>${stu()}'s turn</b>`;
-  $('wTask').innerHTML='Dress this person! Clothes and accessories, from head to toe.'}
-function wGo(){$('wTask').innerHTML='Go go go! 🏃';timer('wTimer',45)}
-function wAdd(d){wCount=Math.max(0,wCount+d);$('wCnt').innerHTML=`${wCount} <small>items</small>`}
-function wEnd(){$('wTask').innerHTML=`⏰ Time! <b>${wCount}</b> items for ${wPlayer(wI)}.`}
-function wWhy(){$('wTask').innerHTML=`<small>${stu()}:</small><br>💬 Choose one item and explain: why is it good for this job?`}
-function wScore(){if(wCount)pts(wI===2?1:0,wCount)}
-function wNext(){wScore();if(wI<wDeck.length-1){wI++;wRender()}else{stopT('wTimer');$('wGame').classList.add('hidden');$('wBridge').classList.remove('hidden')}}
+  $('wWho').innerHTML=`🙋 <b>${esc(P[who])}</b>'s turn`;$('wTask').innerHTML='Dress this person! Clothes and accessories, from head to toe.<br><small>Accessories from the book = ⭐ 2 points!</small>'}
+function wGo(){$('wTask').innerHTML='Go go go! 🏃';timer('wTimer',45,()=>{$('wTask').innerHTML=`⏰ Time! <b>${wCount}</b> points for ${esc(P[wOrder[wI]])}.<br><small>Choose one item: why is it good for this job?</small>`})}
+function wAdd(d){wCount=Math.max(0,wCount+d);$('wCnt').innerHTML=`${wCount} <small>points</small>`}
+function wNext(){if(wCount)pts(wOrder[wI],wCount);if(wI<wDeck.length-1){wI++;wRender()}else{stopTimer('wTimer');hl([]);$('wWin').innerHTML=`🏆 Top of the scoreboard: <b style="color:var(--acc)">${leaders().map(esc).join(' & ')}</b>`;$('wGame').classList.add('hidden');$('wBridge').classList.remove('hidden')}}
+
+/* ===== C · grammar ===== */
+const GS=stepper('gsteps','gs',['1 · Ana\'s message','2 · Sort','3 · Look closer','4 · The rule','5 · This or that?'],n=>{if(n===5&&!$('dCard').innerHTML)dNew()});
+const W=s=>`<span class="ip">${s}</span>`;
+const STORY=[
+ `Hi! Big news: I love my new job! 😄`,
+ `The office is ${W('bigger')} than my old office at the bank.`,
+ `The people here are ${W('friendlier')}, and everything is ${W('more modern')}. 💻`,
+ `The dress code is ${W('less formal')}. I wear sneakers to work! 👟`,
+ `And the coffee is ${W('better')}! ☕`,
+ `But the weather is ${W('worse')} in winter. It's ${W('colder')} and ${W('wetter')} than São Paulo. 🌧️`,
+ `My salary is ${W('lower')}… but I'm ${W('happier')} than before! 🌊`];
+let sti=0;
+function stReset(){sti=0;$('story').innerHTML=STORY.map((l,i)=>`<div class="ln" id="sl${i}">${l}</div>`).join('');$('stBtn').disabled=false}
+function stNext(){if(sti>=STORY.length)return;$('sl'+sti).classList.add('on');sti++;if(sti>=STORY.length)$('stBtn').disabled=true}
+const GW=[['cold',0,'colder'],['cheap',0,'cheaper'],['tall',0,'taller'],['big',0,'bigger'],['wet',0,'wetter'],['friendly',1,'friendlier'],['happy',1,'happier'],['easy',1,'easier'],['busy',1,'busier'],
+ ['modern',2,'more modern'],['formal',2,'less formal'],['expensive',2,'more expensive'],['comfortable',2,'more comfortable'],['interesting',2,'more interesting'],['good',3,'better'],['bad',3,'worse']];
+const GB=[{t:'➕ -er',s:'short adjectives',c:'#dde9f9'},{t:'🔁 -y → -ier',s:'adjectives ending in -y',c:'#f4e3fb'},{t:'📏 more / less + adj',s:'long adjectives',c:'#fff1cf'},{t:'🌀 irregular',s:'totally different!',c:'#e3f4e4'}];
+const CCQ=[
+ ['"The office is <b>bigger than</b> my old office." How many things are we comparing?','two'],
+ ['Why "bi<b>gg</b>er" with two g\'s?','short + consonant-vowel-consonant: double it (big, wet, hot)'],
+ ['"friendly" → "friendlier". What happened to the y?','y → i + er'],
+ ['Can you say "expensiver"?','no! long adjective → more expensive'],
+ ['"less formal": more formal or not as formal?','not as formal (less = the opposite of more)'],
+ ['Can you say "more good" or "gooder"?','no → better (bad → worse)'],
+ ['"These earrings are <b>more cheaper</b> than yours." Correct?','no → cheaper (never more + -er)'],
+ ['"My sneakers are cooler <b>that</b> yours." Correct?','no → than']];
+const RULES=[
+ ['To compare two things, we use the comparative +',['than','that','then'],0],
+ ['Short adjectives (cold, cheap): add',['-er','more','-est'],0],
+ ['Adjectives ending in -y (friendly, happy):',['-y → -ier','more + adjective'],0],
+ ['Long adjectives (modern, formal):',['more / less + adjective','add -er'],0],
+ ['good →',['better','gooder','more good'],0],
+ ['bad →',['worse','badder','more bad'],0],
+ ['"more cheaper" is',['wrong ❌','right ✅'],0]];
+const THINGS=[['👟 sneakers','👞 formal shoes'],['🛒 online stores','🏬 shopping malls'],['⌚ a watch','📱 a phone'],['🧥 winter clothes','🩳 summer clothes'],['🏖️ Rio','🏙️ São Paulo'],['👕 a T-shirt','👔 a shirt and tie'],['🕶️ sunglasses','🧢 a cap'],['🧣 a scarf','🧤 gloves'],['🏪 a street market','🏬 a big store'],['💍 gold','🥈 silver']];
+const ADJ=['comfortable','cheap','expensive','good','bad','nice','cool','formal','practical','easy','useful','beautiful','hot','modern'];
+const FIX=[['These earrings are more cheaper than yours.','✗ cheaper than'],['My sneakers are cooler that yours.','✗ cooler than'],['Rio is hoter than São Paulo.','✗ hotter'],['This store is gooder than that one.','✗ better'],['Online stores are more easy.','✗ easier'],['He looks more professional with a tie.','✓ Correct!'],['My new job is less formal than my old job.','✓ Correct!'],['The weather here is badder.','✗ worse'],['She is happyer now.','✗ happier']];
+let dTurns,dCur=null,dWho=-1,dFix=[];
+function dNew(){if(!dTurns){dTurns=makeTurns();dFix=shuffle(FIX)}dWho=dTurns.next();hl([dWho]);$('dWho').innerHTML=`🎯 <b>${esc(P[dWho])}</b>'s card`;
+  if(Math.random()<0.34){if(!dFix.length)dFix=shuffle(FIX);const f=dFix.pop();dCur={t:'fix',f};$('dCard').innerHTML=`<div class="fix">🛠️ Fix it! "${f[0]}"</div>`;$('dTask').innerHTML='Correct or wrong? If it\'s wrong, fix it!';timer('dTimer',15)}
+  else{const t=pick(THINGS),a=pick(ADJ);dCur={t:'cmp'};$('dCard').innerHTML=`<div class="vs"><div class="side">${t[0]}</div><div class="x">or</div><div class="side">${t[1]}</div></div><div class="adj">${a}</div>`;
+    $('dTask').innerHTML='Compare them! What do <b>you</b> think?<br><small>Others: correct form? Do you agree? 👍👎</small>';timer('dTimer',20)}}
+function dReveal(){if(!dCur)return;stopTimer('dTimer');$('dTask').innerHTML=dCur.t==='fix'?`<b>${dCur.f[1]}</b>`:'Group: thumbs up 👍 if the comparative is correct!'}
+function dOk(){if(dWho<0)return;pts(dWho,1);dNew()}
+
+/* ===== D · speaking ===== */
+const CATS=[['👕','clothes'],['👟','sneakers and shoes'],['📱','phones and electronics'],['💍','accessories and jewelry'],['⚽','sports stuff'],['🎁','gifts'],['🛒','everyday things (cheap stuff!)'],['📚','books']];
+const SADJ=['cheaper','more expensive','better','worse','bigger','smaller','friendlier','more modern','more crowded','nearer','farther','more comfortable','nicer','faster','more interesting'];
+let bPairs=[],bI=0,bSide=-1,bC=[0,0],bCats=[];
+function bInit(){const idx=P.map((_,i)=>i);bPairs=[];
+  if(idx.length===2)bPairs=[[0,1],[1,0],[0,1]];else{const s=shuffle(idx);for(let k=0;k<s.length;k++)bPairs.push([s[k],s[(k+1)%s.length]])}
+  bCats=shuffle(CATS);bI=0;$('adjBank').innerHTML=SADJ.map(a=>`<span>${a}</span>`).join('');bRender()}
+function bRender(){const [a,b]=bPairs[bI],c=bCats[bI%bCats.length];bC=[0,0];bSide=-1;stopTimer('bTimer');
+  $('bRound').textContent=`Battle ${bI+1} / ${bPairs.length}`;$('bCat').innerHTML=`${c[0]} The best store for <b>${c[1]}</b>?`;
+  $('bAn').textContent=P[a];$('bBn').textContent=P[b];$('bAc').textContent=0;$('bBc').textContent=0;$('bA').classList.remove('on');$('bB').classList.remove('on');hl([a,b]);
+  $('bTask').innerHTML=`${esc(P[a])} and ${esc(P[b])}: think of a <b>real</b> store you know. (20s)<br><small>Then convince us: why is your store better?</small>`;timer('bTimer',20)}
+function bTurn(s){bSide=s;const who=bPairs[bI][s];$('bA').classList.toggle('on',s===0);$('bB').classList.toggle('on',s===1);hl([who]);
+  $('bTask').innerHTML=`🎙️ <b>${esc(P[who])}</b>: "My store is … than yours!"`;timer('bTimer',45)}
+function bComp(){if(bSide<0)return;bC[bSide]++;$(bSide===0?'bAc':'bBc').textContent=bC[bSide]}
+function bWinner(){stopTimer('bTimer');const [a,b]=bPairs[bI];let w=bC[0]>bC[1]?[a]:bC[1]>bC[0]?[b]:[a,b];w.forEach(x=>pts(x,2));hl(w);
+  $('bTask').innerHTML=`🏆 ${w.map(x=>esc(P[x])).join(' & ')} +2!<br><small>${bC[0]} vs ${bC[1]} correct comparatives</small>`}
+function bNext(){if(bI<bPairs.length-1){bI++;bRender()}else{stopTimer('bTimer');hl([]);$('bTask').innerHTML=`🏁 Champion: <b>${leaders().map(esc).join(' & ')}</b><br><small>Now, really: which stores do you prefer? Why?</small>`}}
+
+function ONTAB(t){if(t==='cover')CS.go(CS.n);if(t==='gram')GS.go(GS.n);if(t==='speak'&&bPairs.length)hl(bPairs[bI])}
+
+function INIT(){tInit();fInit();qInit();wInit();stReset();sorter('gchips','gbins','gFb',GW,GB,w=>`❌ Hmm… how do you say "${w}" + er? Try again!`);ccq('ccq',CCQ);rules('rules','rFb',RULES,'🕵️ Case closed! Now check with exercise 3A in the book.');bInit();CS.go(1);GS.go(1);}
 </script>
 </body>
 </html>
