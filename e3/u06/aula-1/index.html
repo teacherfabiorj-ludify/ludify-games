@@ -3,43 +3,92 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Impact · Evolve 3 · Unit 6 opener + 6.1 vocab & grammar (VIP)</title>
+<title>Impact · Evolve 3 · Unit 6 · Aula 1</title>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#22313F;--card:#FFFDF8;--ink:#1E2731;--org:#F28F3B;--red:#E4572E;--grn:#4CB944;--blu:#2D7DD2;--pur:#8E5EC2;--yel:#FFC857;--muted:#7b8794;--soft:#EEF2F5}
+:root{--bg:#22313F;--card:#FFFDF8;--ink:#1E2731;--acc:#2D7DD2;--org:#F28F3B;--yel:#FFC857;--grn:#3FA34D;--red:#E4572E;--muted:#7b8794;--soft:#EEF2F5;--soft2:#FFF1E0}
+
 *{box-sizing:border-box}html,body{margin:0;min-height:100%}
 body{background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;font-weight:600;display:flex;flex-direction:column;align-items:center;padding:16px}
 button{font-family:Fredoka,sans-serif;cursor:pointer;border:none}
 .top{width:min(1100px,100%);display:flex;align-items:center;gap:12px;color:#fff;margin-bottom:10px;flex-wrap:wrap}
-.title{font-family:Fredoka;font-size:30px;font-weight:700}.title span{color:var(--yel)}
+.title{font-family:Fredoka;font-size:28px;font-weight:700}.title span{color:var(--yel)}
 .tabs{display:flex;gap:8px;flex-wrap:wrap}
 .tabs button{background:rgba(255,255,255,.12);color:#fff;font-size:17px;padding:8px 14px;border-radius:14px}
 .tabs button.on{background:var(--yel);color:var(--ink)}
-.score{margin-left:auto;display:flex;gap:8px}
-.pl{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border-radius:14px;padding:5px 8px 5px 12px;color:#fff}
-.pl .n{font-family:Fredoka;font-size:19px}
-.pl .s{font-family:Fredoka;font-size:24px;font-weight:700;min-width:26px;text-align:center}
-.pl button{width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,.25);color:#fff;font-size:16px}
-.card{width:min(1100px,100%);background:var(--card);border-radius:28px;padding:22px 30px;box-shadow:0 10px 0 rgba(0,0,0,.25);text-align:center;min-height:580px}
-.h{font-family:Fredoka;font-size:30px;margin:0 0 6px}
-.sub{font-size:20px;color:var(--muted);margin:0 0 10px}
+.players{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.pl{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border-radius:14px;padding:5px 8px 5px 12px;color:#fff;transition:.2s}
+.pl.hl{background:var(--yel);color:var(--ink)}
+.pl.out{opacity:.35}
+.pl .n{font-family:Fredoka;font-size:18px}
+.pl .s{font-family:Fredoka;font-size:23px;font-weight:700;min-width:24px;text-align:center}
+.pl button{width:25px;height:25px;border-radius:8px;background:rgba(255,255,255,.25);color:inherit;font-size:15px}
+.card{width:min(1100px,100%);background:var(--card);border-radius:28px;padding:22px 30px;box-shadow:0 10px 0 rgba(0,0,0,.25);text-align:center;min-height:560px}
+.h{font-family:Fredoka;font-size:29px;margin:0 0 6px}
+.sub{font-size:19px;color:var(--muted);margin:0 0 10px}
+.emoji{font-size:74px;line-height:1.1}
+.big{font-family:Fredoka;font-size:40px;font-weight:600;line-height:1.25;margin:10px auto;max-width:960px}
+.turn{font-family:Fredoka;font-size:28px;margin:8px 0;min-height:38px;line-height:1.3}
+.turn b{color:var(--acc)}
+.turn small,.small{font-size:20px;color:var(--muted)}
+.count{font-family:Fredoka;font-weight:700;font-size:84px;color:var(--acc);height:96px;line-height:96px}
+.timer{font-family:Fredoka;font-size:40px;font-weight:700;color:var(--red);height:46px}
 .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
 .btn{font-size:20px;padding:11px 20px;border-radius:15px;color:#fff;background:var(--ink);box-shadow:0 4px 0 rgba(0,0,0,.2)}
-.btn.y{background:var(--yel);color:var(--ink)}.btn.g{background:#e7ecf0;color:var(--ink)}.btn.gr{background:var(--grn)}.btn.r{background:var(--red)}.btn.b{background:var(--blu)}
+.btn.y{background:var(--yel);color:var(--ink)}.btn.g{background:#e8ebef;color:var(--ink)}.btn.r{background:var(--red)}.btn.t{background:var(--grn)}.btn.b{background:var(--acc)}
 .btn:active{transform:translateY(2px)}.btn[disabled]{opacity:.35}
-.hidden{display:none!important}
-.emoji{font-size:76px;line-height:1.1}
-.big{font-family:Fredoka;font-size:40px;font-weight:600;line-height:1.25;margin:8px auto;max-width:960px}
-.task{font-family:Fredoka;font-size:26px;min-height:36px;line-height:1.35;margin-top:6px}
-.task small{font-size:19px;color:var(--muted)}
-.timer{font-family:Fredoka;font-size:40px;font-weight:700;color:var(--red);height:46px}
-.namebox{margin:14px auto;display:flex;gap:10px;justify-content:center;align-items:center;font-family:Fredoka;font-size:22px}
-.namebox input{font-family:Fredoka;font-size:22px;border:none;border-bottom:3px solid #ddd;outline:none;width:200px;text-align:center;background:transparent}
 .steps{display:flex;gap:6px;justify-content:center;margin-bottom:12px;flex-wrap:wrap}
 .steps button{background:var(--soft);color:var(--ink);font-size:16px;padding:6px 12px;border-radius:999px}
-.steps button.on{background:var(--blu);color:#fff}
+.steps button.on{background:var(--acc);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:980px;margin:8px auto}
+.qch{font-family:Fredoka;font-size:22px;background:#fff;border:3px solid #dfe6ec;border-radius:999px;padding:5px 15px;cursor:pointer}
+.qch.sel{border-color:var(--acc);background:var(--soft)}
+.fb{font-family:Fredoka;font-size:22px;min-height:30px}
+.q{display:flex;align-items:center;gap:12px;background:var(--soft);border-radius:14px;padding:8px 14px;margin:6px auto;max-width:980px;font-family:Fredoka;font-size:21px;text-align:left}
+.q .a{visibility:hidden;color:var(--grn);margin-left:auto;text-align:right}
+.q button{background:#fff;border-radius:10px;padding:4px 10px;font-size:15px;flex:none}
+.rule{font-family:Fredoka;font-size:23px;margin:7px auto;max-width:980px;background:var(--soft);border-radius:14px;padding:8px 14px;text-align:left;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rule .blank{display:inline-block;min-width:90px;border-bottom:3px solid var(--acc);text-align:center;color:var(--acc)}
+.rule .opts{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.rule .opts button{background:#fff;border:2px solid #d5dde2;border-radius:10px;padding:3px 10px;font-size:18px}
+.rule.ok{background:#d9f1ea}
+.story{max-width:920px;margin:6px auto;text-align:left;background:var(--soft2);border-radius:20px;padding:12px 22px}
+.story .ln{font-family:Fredoka;font-size:23px;line-height:1.5;opacity:.12;transition:.4s}
+.story .ln.on{opacity:1}
+.ip{color:var(--red);font-weight:700}
+.vcard{width:min(640px,94%);margin:8px auto;background:var(--ink);border-radius:26px;padding:16px 20px;color:#fff}
+.vcard .ve{font-size:80px;line-height:1.1}
+.vcard .vp{font-family:Fredoka;font-size:30px;line-height:1.3;margin-top:4px}
+.vcard .vp b{color:var(--yel)}
+.ans{font-family:Fredoka;font-size:28px;min-height:40px;margin-top:8px;color:var(--grn)}
+.ans b{color:var(--red)}
+.prog{font-size:17px;color:var(--muted)}
+.vote{display:flex;gap:20px;justify-content:center;margin-top:8px;font-family:Fredoka;font-size:24px;flex-wrap:wrap}
+.vote div{border-radius:18px;padding:10px 22px;color:#fff}
+/* setup */
+.modes{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin:16px 0}
+.mode{width:300px;border-radius:22px;padding:18px;background:var(--soft);border:4px solid transparent;cursor:pointer}
+.mode.on{border-color:var(--acc)}
+.mode .e{font-size:52px}.mode .t{font-family:Fredoka;font-size:24px}.mode .d{font-size:16px;color:var(--muted)}
+.names{display:flex;flex-direction:column;gap:8px;align-items:center;margin-top:8px}
+.nrow{display:flex;gap:8px;align-items:center}
+.nrow input{font-family:Fredoka;font-size:22px;border:none;border-bottom:3px solid #d5dde2;outline:none;width:240px;text-align:center;background:transparent;color:var(--ink)}
+.nrow .dot{width:16px;height:16px;border-radius:50%}
+.nrow button{background:none;font-size:20px;color:var(--muted)}
+.tplay{font-size:17px;color:var(--muted);margin-top:10px;display:flex;gap:8px;justify-content:center;align-items:center}
+.tplay input{width:20px;height:20px;accent-color:var(--grn)}
+.warn{color:#c0612b;font-size:16px;min-height:22px;margin-top:6px}
+.notes{display:none;width:min(1100px,100%);background:#FFF6C8;border-radius:16px;padding:12px 18px;margin-top:12px;font-size:16px;line-height:1.5;text-align:left}
+.notes.show{display:block}.nbtn{background:none;color:rgba(255,255,255,.55);font-size:15px;margin-top:10px}
+.hidden{display:none!important}
+.ludify-logo{height:48px;width:auto;background:#fff;border-radius:12px;padding:4px 10px;box-shadow:0 2px 8px rgba(0,0,0,.18);flex:none}
 
-/* mayor */
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;max-width:1040px;margin:10px auto 0}
+.bin{border-radius:18px;padding:10px;min-height:120px;cursor:pointer;border:3px dashed transparent;font-family:Fredoka;font-size:20px}
+.bin:hover{border-color:rgba(0,0,0,.2)}
+.bin .bt{font-size:23px}.bin .bs{font-size:16px;color:#555;font-family:Nunito}
+.bin .in b{color:var(--red)}
+
 .budget{font-family:Fredoka;font-size:30px;margin:4px 0}.budget b{color:var(--org)}
 .projects{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:1040px;margin:8px auto}
 .prj{background:#fff;border:3px solid #e1e7ec;border-radius:16px;padding:8px;cursor:pointer;font-family:Fredoka}
@@ -48,16 +97,11 @@ button{font-family:Fredoka,sans-serif;cursor:pointer;border:none}
 .prj.no{opacity:.35;cursor:not-allowed}
 .citizen{background:#FFF1E0;border-radius:18px;padding:12px 20px;max-width:900px;margin:10px auto 0;font-family:Fredoka;font-size:26px;text-align:left;min-height:56px}
 .citizen .w{font-size:15px;color:var(--muted);display:block}
-
-/* taboo */
-.tcard{width:min(460px,92%);margin:6px auto;background:var(--ink);border-radius:24px;padding:18px;color:#fff}
-.tcard .word{font-family:Fredoka;font-size:50px;font-weight:700;color:var(--yel)}
-.tcard .ban{font-size:15px;color:#ff9b8a;font-weight:800;letter-spacing:1px;margin-top:6px}
-.tcard .tb{font-family:Fredoka;font-size:26px;line-height:1.4}
-.tcard.cover .word,.tcard.cover .tb{filter:blur(14px)}
-.tcount{font-family:Fredoka;font-size:30px}.tcount b{color:var(--grn)}
-
-/* grammar */
+.clues{display:flex;flex-direction:column;gap:8px;max-width:820px;margin:8px auto}
+.clue{background:var(--soft);border-radius:16px;padding:10px 18px;font-family:Fredoka;font-size:28px;text-align:left;opacity:.12;transition:.4s}
+.clue.on{opacity:1}
+.clue .n{display:inline-block;background:var(--ink);color:var(--yel);border-radius:999px;width:34px;height:34px;text-align:center;line-height:34px;font-size:20px;margin-right:10px}
+.cword{font-family:Fredoka;font-size:52px;font-weight:700;color:var(--acc);min-height:62px}
 .cities{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:1000px;margin:8px auto}
 .city{border-radius:20px;padding:12px 16px;text-align:left}
 .city.m{background:#ffe9dd}.city.s{background:#e3f4e4}
@@ -65,31 +109,21 @@ button{font-family:Fredoka,sans-serif;cursor:pointer;border:none}
 .city .ln{font-family:Fredoka;font-size:21px;line-height:1.5;opacity:.15;transition:.4s}
 .city .ln.on{opacity:1}
 .q1{color:var(--red);font-weight:700}
-.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:960px;margin:8px auto}
-.qch{font-family:Fredoka;font-size:24px;background:#fff;border:3px solid #dfe6ec;border-radius:999px;padding:6px 16px;cursor:pointer}
-.qch.sel{border-color:var(--blu);background:#e8f1fb}
-.bins{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:1040px;margin:10px auto 0}
-.bin{border-radius:18px;padding:10px;min-height:120px;cursor:pointer;border:3px dashed transparent}
-.bin:hover{border-color:rgba(0,0,0,.2)}
-.bin .bt{font-family:Fredoka;font-size:23px}.bin .bs{font-size:16px;color:#555}
-.b1{background:#dde9f9}.b2{background:#f4e3fb}.b3{background:#fff1cf}
-.bin .in{font-family:Fredoka;font-size:20px;margin-top:6px}
-.fb{font-family:Fredoka;font-size:23px;min-height:32px;margin-top:6px}
-.qa{max-width:960px;margin:0 auto;display:flex;flex-direction:column;gap:7px}
-.q{background:var(--soft);border-radius:14px;padding:9px 16px;font-size:21px;text-align:left;display:flex;gap:10px;align-items:center}
-.q .a{margin-left:auto;font-family:Fredoka;color:var(--grn);visibility:hidden;white-space:nowrap}
-.q button{font-size:15px;padding:5px 10px;border-radius:10px;background:#fff;color:var(--ink)}
 .scale{display:flex;gap:6px;justify-content:center;align-items:stretch;flex-wrap:wrap;margin:10px auto;max-width:1060px;min-height:70px}
 .slot{background:var(--soft);border-radius:14px;padding:8px 10px;font-family:Fredoka;font-size:20px;min-width:110px}
-.slot .r{font-size:14px;color:var(--muted)}
 .arrow{font-family:Fredoka;font-size:20px;color:var(--muted);display:flex;justify-content:space-between;max-width:1000px;margin:0 auto}
-.dare{display:inline-flex;gap:14px;align-items:center;font-family:Fredoka;font-size:38px;background:var(--soft);border-radius:20px;padding:12px 26px;margin:8px 0}
+.dare{display:inline-flex;gap:14px;align-items:center;font-family:Fredoka;font-size:36px;background:var(--soft);border-radius:20px;padding:12px 26px;margin:8px 0;flex-wrap:wrap;justify-content:center}
 .dare span{background:#fff;border-radius:12px;padding:4px 14px}
-.dare .qq{color:var(--blu)}
+.dare .qq{color:var(--acc)}
+.prob{display:inline-flex;align-items:center;gap:12px;background:var(--ink);color:var(--yel);font-family:Fredoka;font-size:36px;border-radius:20px;padding:10px 28px;margin:6px 0}
+.roles{font-family:Fredoka;font-size:26px;margin:4px 0}.roles b{color:var(--acc)}
+.qbank{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:1000px;margin:8px auto 0}
+.qbank span{font-family:Fredoka;font-size:17px;background:var(--soft);border-radius:999px;padding:4px 12px}
+.rank{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:1000px;margin:10px auto}
+.rank .it{background:#fff;border:3px solid #e1e7ec;border-radius:16px;padding:8px 14px;font-family:Fredoka;font-size:22px;cursor:pointer;min-width:150px}
+.rank .it .p{font-size:30px;color:var(--red);font-weight:700}
+.rank .it.on{border-color:var(--red);background:#fff0ea}
 
-.notes{display:none;width:min(1100px,100%);background:#FFF6C8;border-radius:16px;padding:12px 18px;margin-top:12px;font-size:16px;line-height:1.5;text-align:left}
-.notes.show{display:block}.nbtn{background:none;color:#a5b4c3;font-size:15px;margin-top:10px}
-.ludify-logo{height:48px;width:auto;background:#fff;border-radius:12px;padding:4px 10px;box-shadow:0 2px 8px rgba(0,0,0,.18);flex:none}
 </style>
 </head>
 <body>
@@ -98,148 +132,237 @@ button{font-family:Fredoka,sans-serif;cursor:pointer;border:none}
   <div class="title">🏙️ <span>Impact</span></div>
   <div class="tabs hidden" id="tabs">
     <button data-t="cover" class="on">A · Mayor for a day</button>
-    <button data-t="vocab">B · City Taboo</button>
-    <button data-t="lab">C · Quantifier Detective</button>
+    <button data-t="vocab">B · Vocabulary</button>
+    <button data-t="gram">C · Quantifier Detective</button>
+    <button data-t="speak">D · Speaking</button>
   </div>
-  <div class="score hidden" id="score">
-    <div class="pl"><span class="n" id="sName">Student</span><button onclick="pts(0,-1)">−</button><span class="s" id="s0">0</span><button onclick="pts(0,1)">+</button></div>
-    <div class="pl"><span class="n">Teacher</span><button onclick="pts(1,-1)">−</button><span class="s" id="s1">0</span><button onclick="pts(1,1)">+</button></div>
-  </div>
+  <div class="players" id="players"></div>
 </div>
 
-<div class="card" id="start">
-  <div class="emoji">🏗️🌆</div>
-  <div class="big">"The weather will have an <u>impact</u> on our plans."</div>
-  <div class="task">What does "have an impact on" mean?</div>
-  <div class="namebox">Student's name: <input id="nameIn" placeholder="Name" spellcheck="false"></div>
-  <div class="row"><button class="btn y" onclick="begin()">Let's start ➜</button></div>
+<!-- SETUP -->
+<div class="card" id="setup">
+  <p class="h">Who is participating?</p>
+  <div class="modes">
+    <div class="mode on" id="mVip" onclick="setMode(1)"><div class="e">🙋🧑‍🏫</div><div class="t">1 student + teacher</div><div class="d">VIP: student vs. teacher</div></div>
+    <div class="mode" id="mGrp" onclick="setMode(2)"><div class="e">🙋🙋🙋</div><div class="t">A group</div><div class="d">2 to 4 students: competition!</div></div>
+  </div>
+  <div class="names" id="names"></div>
+  <div class="row" id="addRow"><button class="btn g" onclick="addStudent()">➕ Add a student</button></div>
+  <div class="tplay hidden" id="tplayRow"><input type="checkbox" id="tplay"> <label for="tplay">The teacher plays too</label></div>
+  <div class="warn" id="warn"></div>
+  <div class="row"><button class="btn y" onclick="start()">Let's go ➜</button></div>
 </div>
+
 
 <!-- A · MAYOR -->
 <div class="card hidden" id="cover">
   <div id="mGame">
-    <p class="h">🏛️ You're the mayor for a day!</p>
+    <p class="h">🏛️ Mayor for a day!</p>
     <p class="sub">Choose projects for the city. Every project has an impact… and the citizens will tell you!</p>
+    <div class="turn" id="mWho"></div>
     <div class="budget">Budget: <b id="bud">100</b> million 💰</div>
     <div class="projects" id="projects"></div>
     <div class="citizen" id="cit"><span class="w">💬 Citizens</span>Click a project to approve it.</div>
     <div class="timer" id="mTimer"></div>
     <div class="row">
-      <button class="btn y" onclick="mDefend()">🎤 Defend your decision! (45s)</button>
+      <button class="btn y" onclick="mDefend()">🎤 Defend it! (45s)</button>
+      <button class="btn t" onclick="mWin()">👍 Citizens convinced +1</button>
       <button class="btn g" onclick="mUndo()">↩ Cancel last project</button>
-      <button class="btn b" onclick="mEnd()">🏁 Finish my term</button>
+      <button class="btn b" onclick="mEnd()">🏁 Finish the term</button>
     </div>
   </div>
   <div id="mBridge" class="hidden">
     <div class="emoji">🏗️📍</div>
     <div class="big" id="mSummary"></div>
-    <div class="task">Now, your <b>real</b> city: what is changing right now?<br><small>Is it having a positive or a negative impact on your life? Why?</small></div>
+    <div class="turn" id="mQ">Now, your <b>real</b> city: what is changing right now?<br><small>Is it having a positive or a negative impact on your life? Why?</small></div>
+    <div class="row"><button class="btn y" onclick="mAsk()">🎯 Who answers?</button><button class="btn g" onclick="mInit()">↺ New term</button></div>
   </div>
 </div>
 
-<!-- B · TABOO -->
+<!-- B · VOCABULARY -->
 <div class="card hidden" id="vocab">
-  <p class="h">🚫 City Taboo</p>
-  <div class="task" id="tWho"></div>
-  <div class="tcard" id="tcard"><div class="word" id="tWord"></div><div class="ban">DON'T SAY:</div><div class="tb" id="tBan"></div></div>
-  <div class="tcount">Correct guesses: <b id="tCnt">0</b></div>
-  <div class="timer" id="tTimer"></div>
-  <div class="row">
-    <button class="btn y" onclick="tStart()">⏱ Start (60s)</button>
-    <button class="btn gr" onclick="tGot()">✅ Got it!</button>
-    <button class="btn g" onclick="tSkip()">⏭ Skip</button>
-    <button class="btn r" onclick="tSwap()">🔄 Swap roles</button>
+  <div id="vGame">
+    <p class="h">🔍 City Clues</p>
+    <p class="sub">Which urban problem is it? Say it as soon as you know! Fewer clues = more points.</p>
+    <div class="prog" id="vProg"></div>
+    <div class="clues" id="vClues"></div>
+    <div class="cword" id="vWord"></div>
+    <div class="turn" id="vTask" style="font-size:24px"></div>
+    <div class="row">
+      <button class="btn y" onclick="vClue()">💡 Next clue</button>
+      <button class="btn t" onclick="vReveal()">✅ Got it! / Answer</button>
+      <button class="btn b" onclick="vNext()">Next word ➜</button>
+    </div>
+    <div class="row" id="vWinners"></div>
   </div>
-  <div class="task" id="tAfter" style="margin-top:14px"></div>
+  <div id="vEnd" class="hidden">
+    <div class="emoji">🏆</div>
+    <div class="big" id="vWin"></div>
+    <div class="turn">Which of these problems is the worst in your city? Why?</div>
+    <div class="row"><button class="btn y" onclick="vInit()">↺ Play again</button></div>
+  </div>
 </div>
 
 <!-- C · GRAMMAR -->
-<div class="card hidden" id="lab">
-  <div class="steps" id="steps"></div>
-
-  <div class="st" data-s="1">
+<div class="card hidden" id="gram">
+  <div class="steps" id="gsteps"></div>
+  <div class="gs" data-s="1">
     <p class="h">✈️ Dan's two cities</p>
     <p class="sub">Dan grew up in a small town in Alaska. Now he lives in Los Angeles. Read his notes.</p>
     <div class="cities">
       <div class="city m"><div class="ct">🌆 Los Angeles</div><div id="cityM"></div></div>
       <div class="city s"><div class="ct">🏔️ Home (Alaska)</div><div id="cityS"></div></div>
     </div>
-    <div class="row"><button class="btn gr" id="cBtn" onclick="cNext()">▶ Next note</button><button class="btn g" onclick="cReset()">↺ Again</button></div>
+    <div class="row"><button class="btn t" id="cBtn" onclick="cNext()">▶ Next note</button><button class="btn g" onclick="cReset()">↺ Again</button></div>
     <p class="sub" style="margin-top:10px">Which place is better for you? Why? 🤔</p>
   </div>
-
-  <div class="st hidden" data-s="2">
+  <div class="gs hidden" data-s="2">
     <p class="h">🗂️ Sort the clues</p>
     <p class="sub">Look at Dan's notes. Which words go with <b>cars</b>, <b>traffic</b>, or both?</p>
     <div class="chips" id="qchips"></div>
     <div class="fb" id="sFb"></div>
-    <div class="bins">
-      <div class="bin b1" onclick="drop(1)"><div class="bt">🚗🚗 count nouns</div><div class="bs">cars, parks, people, walls…</div><div class="in" id="in1"></div></div>
-      <div class="bin b2" onclick="drop(2)"><div class="bt">🌫️ noncount nouns</div><div class="bs">traffic, noise, graffiti, space…</div><div class="in" id="in2"></div></div>
-      <div class="bin b3" onclick="drop(3)"><div class="bt">🔀 both</div><div class="bs">works with count and noncount</div><div class="in" id="in3"></div></div>
-    </div>
+    <div class="bins" id="qbins"></div>
   </div>
-
-  <div class="st hidden" data-s="3">
+  <div class="gs hidden" data-s="3">
     <p class="h">🔍 Look closer</p>
-    <div class="qa" id="qa"></div>
+    <div id="ccq"></div>
   </div>
-
-  <div class="st hidden" data-s="4">
+  <div class="gs hidden" data-s="4">
     <p class="h">📏 Build the scale: from ALL to NONE</p>
-    <p class="sub">Say the order. The teacher clicks the words from MOST to LEAST.</p>
+    <p class="sub" id="scWho">Say the order. The teacher clicks the words from MOST to LEAST.</p>
     <div class="arrow"><span>💯 ALL</span><span>NONE 🚫</span></div>
     <div class="scale" id="scale"></div>
     <div class="chips" id="scaleChips"></div>
     <div class="fb" id="scFb"></div>
-    <div class="row"><button class="btn gr" onclick="scCheck()">✔ Check</button><button class="btn g" onclick="scReset()">↺ Reset</button></div>
+    <div class="row"><button class="btn t" onclick="scCheck()">✔ Check</button><button class="btn g" onclick="scReset()">↺ Reset</button></div>
   </div>
-
-  <div class="st hidden" data-s="5">
+  <div class="gs hidden" data-s="5">
     <p class="h">🎲 Rate my city!</p>
-    <div class="task" id="dWho"></div>
+    <div class="turn" id="dWho"></div>
     <div class="dare" id="dare"></div>
-    <div class="task" id="dTask"></div>
+    <div class="turn" id="dTask" style="font-size:24px"></div>
     <div class="timer" id="dTimer"></div>
     <div class="row">
       <button class="btn y" onclick="dNew()">🎲 Roll</button>
       <button class="btn b" onclick="dCheck()">🤔 Is it possible?</button>
-      <button class="btn gr" onclick="dOk()">✅ Correct! +1</button>
-      <button class="btn r" onclick="dSwap()">🔄 Swap roles</button>
+      <button class="btn t" onclick="dOk()">✅ Correct! +1</button>
     </div>
   </div>
-
   <div class="row" style="margin-top:16px">
-    <button class="btn g" onclick="go(step-1)">⟵ Back</button>
-    <button class="btn" onclick="go(step+1)">Next step ➜</button>
+    <button class="btn g" onclick="GS.go(GS.n-1)">⟵ Back</button>
+    <button class="btn b" onclick="GS.go(GS.n+1)">Next step ➜</button>
   </div>
 </div>
+
+<!-- D · SPEAKING -->
+<div class="card hidden" id="speak">
+  <div id="rGame">
+    <p class="h">📰 City Report</p>
+    <p class="prog" id="rRound"></p>
+    <div class="roles" id="rRoles"></div>
+    <div class="prob" id="rProb">🎲 ?</div>
+    <div class="turn" id="rTask" style="font-size:24px"></div>
+    <div class="timer" id="rTimer"></div>
+    <div class="turn">Quantifiers used: <b id="rQ">0</b></div>
+    <div class="row">
+      <button class="btn y" onclick="rRoll()">🎲 Problem</button>
+      <button class="btn" onclick="rReport()">🎙️ Report (45s)</button>
+      <button class="btn t" onclick="rQuant()">+1 quantifier</button>
+      <button class="btn b" onclick="rFix()">🛠️ The mayor's fix (30s)</button>
+      <button class="btn r" onclick="rStar()">⭐ +1 star</button>
+      <button class="btn g" onclick="rNext()">Next reporter ➜</button>
+    </div>
+    <div class="qbank" id="rBank"></div>
+  </div>
+  <div id="rEnd" class="hidden">
+    <p class="h">🥇 Our Top 3 problems</p>
+    <p class="sub">Discuss and agree: which problems have the biggest impact on people's lives? Click them in order: 1, 2, 3.</p>
+    <div class="rank" id="rank"></div>
+    <div class="turn" id="rankTask"></div>
+    <div class="row"><button class="btn g" onclick="rankReset()">↺ Reset</button><button class="btn y" onclick="rInit()">↺ New round</button></div>
+  </div>
+</div>
+
 
 <button class="nbtn hidden" id="nbtn" onclick="document.getElementById('notes').classList.toggle('show')">notas do professor</button>
 <div class="notes" id="notes">
-<b>Tela inicial:</b> é a frase que o guia sugere pra introduzir <i>have an impact on</i>. Peça o significado antes de começar.<br><br>
-<b>A · Mayor for a day (cover page, 10–12 min). Comece pelo Start Speaking A no livro</b> (a foto da obra: cidade ou campo? Que obras grandes existem na cidade dele?). Depois o jogo: ele é o prefeito, com 100 milhões. A cada projeto aprovado aparece a reclamação (ou elogio) de um cidadão: <b>leia em personagem</b>, com drama. Ele tem 45s pra defender a decisão. Você provoca. Pode cancelar projetos. No fim, o resumo do mandato e a ponte pro Start Speaking C: o que está mudando na cidade real dele, e com que impacto.<br><br>
-<b>B · City Taboo (vocabulário 6.1, 8–10 min). Use depois do 2A</b> (o guia faz revisão de definição: aqui vira jogo). Rodada dele: ele vê a palavra e descreve sem usar as proibidas; você adivinha. 60s, cada acerto = +1 pra ele. Depois <b>Swap</b>: a carta fica borrada pra ele, você descreve e ele adivinha. Na sua rodada, use de propósito estruturas que ele vai ver na gramática (<i>"there's so much of it in big cities"</i>). No final, a pergunta do 2C: qual é o pior problema da cidade dele.<br><br>
+<b>Quem joga:</b> "1 student + teacher" (VIP: você entra como jogador) ou "A group" com os nomes (2 a 4). Marque "The teacher plays too" se quiser jogar com o grupo. Antes de começar, use a frase do guia para introduzir <i>have an impact on</i>: <i>"The weather will have an impact on our plans."</i><br><br>
+<b>A · Mayor for a day (cover page, 10–12 min). Comece pelo Start Speaking A no livro</b> (a foto da obra: cidade ou campo? Que obras grandes existem na cidade deles?). No jogo, a cidade tem 100 milhões. O prefeito da vez (destacado; no VIP é sempre o aluno) aprova um projeto e aparece a reação de um cidadão: <b>leia em personagem</b>, com drama. Ele tem 45s para defender a decisão; se convencer os "cidadãos" (os outros, ou você), 👍 +1. Na aprovação seguinte, o prefeito muda. No fim, o resumo do mandato e a ponte para o Start Speaking C: o que está mudando na cidade real deles, e com que impacto.<br><br>
+<b>B · Vocabulary: City Clues (8 min). Use depois do 2A.</b> O antigo City Taboo saiu porque, no Zoom em grupo, a tela compartilhada mostra a palavra para todos. Agora as pistas aparecem uma de cada vez (💡). Quem disser a palavra primeiro ganha 3 pontos com 1 pista, 2 com 2 pistas e 1 com 3 pistas: clique no nome dele nos botões que aparecem. Depois, o vencedor faz uma frase sobre a cidade dele com a palavra (bom momento para você usar quantifiers de propósito: <i>"there's so much of it in big cities"</i>). No VIP, ele joga contra o relógio e você pode competir também.<br><br>
 <b>C · Quantifier Detective (gramática, 12–15 min). Antes do 3A.</b><br>
-<b>1 ·</b> as notas do Dan aparecem uma por vez (a comparação vem do blog da lição, parafraseada). Ele comenta qual lugar prefere.<br>
-<b>2 ·</b> ele classifica os quantifiers: count, noncount ou os dois. Errou? <i>"Can you say 'so many traffic'?"</i>.<br>
+<b>1 ·</b> as notas do Dan aparecem uma por vez (a comparação vem do blog da lição, parafraseada).<br>
+<b>2 ·</b> classificação dos quantifiers: count, noncount ou os dois. Errou? <i>"Can you say 'so many traffic'?"</i>.<br>
 <b>3 ·</b> perguntas de conceito: many x much, a few x very few, almost no x almost none, e os erros do Accuracy check.<br>
-<b>4 ·</b> a escala de ALL a NONE: ele diz a ordem e você clica. Pares (many/much) contam como o mesmo nível.<br>
-<b>5 · Rate my city:</b> sai um tema da cidade + um quantifier obrigatório. Ele faz uma frase sobre a cidade dele. <b>Pegadinha:</b> às vezes o quantifier não combina com o substantivo (<i>several + traffic</i>); quem perceber e disser "Impossible! Traffic is noncount!" ganha +2. Depois troque: você faz as frases e ele corrige.
+<b>4 ·</b> a escala de ALL a NONE: o jogador destacado diz a ordem e você clica. Pares (many/much) contam como o mesmo nível. Escala perfeita = +2.<br>
+<b>5 · Rate my city:</b> sai um tema da cidade + um quantifier obrigatório. O jogador faz uma frase sobre a cidade dele. <b>Pegadinha:</b> às vezes o quantifier não combina com o substantivo (<i>several + traffic</i>); quem perceber e disser "Impossible!" ganha +2 (clique no nome no placar).<br><br>
+<b>D · Speaking: City Report (12–15 min). É o exercício 4 do livro.</b> Cada um é <b>repórter</b> uma vez: sorteia um problema urbano e tem 45s para falar dele na cidade real dele e do impacto na vida das pessoas. Você clica <b>+1 quantifier</b> a cada quantifier correto (vale ponto). O jogador seguinte é o <b>prefeito</b>: 30s para propor uma solução; o repórter dá de 1 a 3 ⭐ (cada estrela é +1 para o prefeito). No fim, o grupo escolhe o Top 3 de problemas com mais impacto (é o Extra Activity do guia) e discute como resolver. No VIP: ele é repórter, você é prefeito; depois troquem.
+
 </div>
 
 <script>
+const TABS=['cover','vocab','gram','speak'];
+
 const $=id=>document.getElementById(id);
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const sc=[0,0];function pts(i,d){sc[i]=Math.max(0,sc[i]+d);$('s'+i).textContent=sc[i]}
-const timers={};function timer(id,s,end){clearInterval(timers[id]);let t=s;$(id).textContent=t;timers[id]=setInterval(()=>{t--;$(id).textContent=t>0?t:'⏰';if(t<=0){clearInterval(timers[id]);end&&end()}},1000)}
-function stopT(id){clearInterval(timers[id]);$(id).textContent=''}
-try{const n=localStorage.getItem('vip-student-name');if(n)$('nameIn').value=n}catch(e){}
-const stu=()=>$('sName').textContent;
-function begin(){const n=$('nameIn').value.trim()||'Student';$('sName').textContent=n;try{localStorage.setItem('vip-student-name',n)}catch(e){}
-  $('start').classList.add('hidden');['tabs','score','nbtn'].forEach(x=>$(x).classList.remove('hidden'));showTab('cover');mInit();tInit();go(1)}
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const COLORS=['#FFC857','#A8DADC','#F4A261','#C3B1E1'];
+let mode=1,studs=[''];
+function setMode(m){keep();mode=m;$('mVip').classList.toggle('on',m===1);$('mGrp').classList.toggle('on',m===2);
+  if(m===1)studs=[studs[0]||''];else if(studs.length<2)studs=[studs[0]||'',''];renderNames()}
+function renderNames(){keep();$('names').innerHTML=studs.map((n,i)=>`<div class="nrow"><span class="dot" style="background:${COLORS[i]}"></span><input id="nm${i}" placeholder="Student ${i+1}'s name" value="${esc(n)}" spellcheck="false">${mode===2&&studs.length>2?`<button onclick="rmStudent(${i})" title="remove">✕</button>`:''}</div>`).join('');
+  $('addRow').classList.toggle('hidden',mode===1||studs.length>=4);$('tplayRow').classList.toggle('hidden',mode===1);$('warn').textContent=''}
+function keep(){studs=studs.map((n,i)=>$('nm'+i)?$('nm'+i).value:n)}
+function addStudent(){keep();if(studs.length<4){studs.push('');renderNames()}}
+function rmStudent(i){keep();studs.splice(i,1);renderNames()}
+renderNames();
+let P=[],S=[],teacherIdx=-1;
+const VIP=()=>mode===1;
+function start(){keep();const names=studs.map((n,i)=>n.trim()||('Student '+(i+1)));
+  if(mode===2&&names.length<2){$('warn').textContent='Add at least 2 students for a group.';return}
+  P=names.slice();teacherIdx=-1;
+  if(mode===1||$('tplay').checked){teacherIdx=P.length;P.push('Teacher')}
+  S=P.map(()=>0);
+  $('players').innerHTML=P.map((n,i)=>`<div class="pl" id="p${i}" style="box-shadow:inset 0 -4px 0 ${i===teacherIdx?'#fff':COLORS[i]}"><span class="n">${esc(n)}</span><button onclick="pts(${i},-1)">−</button><span class="s" id="s${i}">0</span><button onclick="pts(${i},1)">+</button></div>`).join('');
+  $('setup').classList.add('hidden');$('tabs').classList.remove('hidden');$('nbtn').classList.remove('hidden');
+  INIT();showTab(TABS[0])}
+function pts(i,d){if(i<0||i>=P.length)return;S[i]=Math.max(0,S[i]+d);$('s'+i).textContent=S[i]}
+function hl(arr){document.querySelectorAll('.pl').forEach((p,k)=>p.classList.toggle('hl',arr.includes(k)))}
+function outs(arr){document.querySelectorAll('.pl').forEach((p,k)=>p.classList.toggle('out',arr.includes(k)))}
+const students=()=>P.map((_,i)=>i).filter(i=>i!==teacherIdx);
+/* fair rotation: everyone once before repeating, never twice in a row */
+function makeTurns(pool){let q=[],last=-1;const src=()=>pool?pool():P.map((_,i)=>i);return{next(){if(!q.length){q=shuffle(src());if(q.length>1&&q[0]===last)q.push(q.shift())}last=q.shift();return last}}}
+function spinTo(target,done){let k=0;const n=P.length;const iv=setInterval(()=>{hl([k%n]);k++;if(k>8){clearInterval(iv);hl([target]);done&&done()}},110)}
+const timers={};
+function timer(id,secs,end){clearInterval(timers[id]);let t=secs;$(id).textContent=t;timers[id]=setInterval(()=>{t--;$(id).textContent=t>0?t:'⏰';if(t<=0){clearInterval(timers[id]);end&&end()}},1000)}
+function stopTimer(id){clearInterval(timers[id]);if($(id))$(id).textContent=''}
+function countdown(id,final,done){let n=3;$(id).textContent=n;const iv=setInterval(()=>{n--;if(n>0)$(id).textContent=n;else{clearInterval(iv);$(id).textContent=final;done&&done()}},800)}
+const leaders=()=>{const b=Math.max(...S);return P.filter((_,i)=>S[i]===b)};
+/* steppers */
+function stepper(boxId,cls,labels,onGo){const st={n:1};$(boxId).innerHTML=labels.map((s,i)=>`<button data-i="${i+1}">${s}</button>`).join('');
+  $(boxId).querySelectorAll('button').forEach(b=>b.onclick=()=>st.go(+b.dataset.i));
+  st.go=n=>{st.n=Math.max(1,Math.min(labels.length,n));document.querySelectorAll('.'+cls).forEach(s=>s.classList.toggle('hidden',+s.dataset.s!==st.n));
+    $(boxId).querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i+1===st.n));hl([]);onGo&&onGo(st.n)};return st}
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>showTab(b.dataset.t));
-function showTab(t){document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x.dataset.t===t));['cover','vocab','lab'].forEach(x=>$(x).classList.toggle('hidden',x!==t))}
+function showTab(t){document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x.dataset.t===t));
+  TABS.forEach(k=>$(k).classList.toggle('hidden',k!==t));hl([]);outs([]);if(window.ONTAB)ONTAB(t)}
+/* reusable: CCQ list + rule builder + sorter */
+function ccq(boxId,list){$(boxId).innerHTML=list.map((q,i)=>`<div class="q">❓ <span>${q[0]}</span><span class="a" id="${boxId}a${i}">${q[1]}</span><button onclick="document.getElementById('${boxId}a${i}').style.visibility='visible'">answer</button></div>`).join('')}
+function rules(boxId,fbId,list,doneMsg){let done={};$(fbId).textContent='';
+  $(boxId).innerHTML=list.map((r,i)=>`<div class="rule" id="${boxId}r${i}"><span>${r[0]}</span><span class="blank" id="${boxId}b${i}">?</span><span class="opts">${r[1].map((o,k)=>`<button data-i="${i}" data-k="${k}">${o}</button>`).join('')}</span>${r[3]?`<span>${r[3]}</span>`:''}</div>`).join('');
+  $(boxId).querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,k=+b.dataset.k,r=list[i];
+    if(k===r[2]){done[i]=1;$(boxId+'b'+i).textContent=r[1][k];$(boxId+'r'+i).classList.add('ok');$(fbId).innerHTML=Object.keys(done).length===list.length?`<span style="color:var(--grn)">${doneMsg}</span>`:''}
+    else $(fbId).innerHTML=`<span style="color:var(--red)">❌ Not "${r[1][k]}". Look at the examples again!</span>`})}
+function sorter(chipsId,binsId,fbId,words,bins,wrongMsg){let sel=null,done={};const order=shuffle(words.map((_,i)=>i));
+  $(binsId).innerHTML=bins.map((b,i)=>`<div class="bin" data-b="${i}" style="background:${b.c}"><div class="bt">${b.t}</div><div class="bs">${b.s||''}</div><div class="in" id="${binsId}i${i}"></div></div>`).join('');
+  $(binsId).querySelectorAll('.bin').forEach(el=>el.onclick=()=>{const bi=+el.dataset.b;if(sel===null){$(fbId).innerHTML='<span style="color:var(--muted)">First click a word, then a box.</span>';return}
+    const w=words[sel];if(w[1]===bi){done[sel]=1;$(fbId).innerHTML=`<span style="color:var(--grn)">✅ Yes! "${w[0]}"${w[2]?' → '+w[2]:''}</span>`}else $(fbId).innerHTML=`<span style="color:var(--red)">${wrongMsg(w[0])}</span>`;sel=null;render()});
+  function render(){const left=order.filter(i=>!done[i]);
+    $(chipsId).innerHTML=left.map(i=>`<span class="qch ${sel===i?'sel':''}" data-i="${i}">${words[i][0]}</span>`).join('')||'<div class="fb" style="color:var(--grn)">🎉 All sorted! What patterns do you see?</div>';
+    $(chipsId).querySelectorAll('.qch').forEach(c=>c.onclick=()=>{sel=+c.dataset.i;$(fbId).textContent='';render()});
+    bins.forEach((_,bi)=>$(binsId+'i'+bi).innerHTML=Object.keys(done).filter(i=>words[i][1]===bi).map(i=>words[i][2]?`${words[i][0]} → <b>${words[i][2]}</b>`:words[i][0]).join('<br>'))}
+  render()}
+
 
 /* ===== A · Mayor ===== */
 const PRJ=[
@@ -255,40 +378,50 @@ const PRJ=[
  {e:'🧹',t:'Clean all the graffiti',c:5,cit:['🎨 Street artist','That "graffiti" was ART! You erased the city\'s culture!']},
  {e:'🏥',t:'A new hospital',c:35,cit:['🩺 Doctor','We need it! But where will you build it? There\'s very little land in the center.']},
  {e:'🅿️',t:'A huge parking garage',c:15,cit:['🌫️ Clean-air group','More parking = more cars = more pollution. Really?']}];
-let budget=100,chosen=[];
-function mInit(){budget=100;chosen=[];$('mGame').classList.remove('hidden');$('mBridge').classList.add('hidden');mRender();$('cit').innerHTML='<span class="w">💬 Citizens</span>Click a project to approve it.'}
+let budget=100,chosen=[],mTurns,mMayor=-1,askT;
+function mInit(){budget=100;chosen=[];mTurns=makeTurns(VIP()?()=>students():null);mMayor=mTurns.next();$('mGame').classList.remove('hidden');$('mBridge').classList.add('hidden');mRender();mWhoShow();
+  $('cit').innerHTML='<span class="w">💬 Citizens</span>Click a project to approve it.'}
+function mWhoShow(){hl([mMayor]);$('mWho').innerHTML=`🏛️ Mayor: <b>${esc(P[mMayor])}</b> · choose one project!`}
 function mRender(){$('bud').textContent=budget;$('projects').innerHTML=PRJ.map((p,i)=>{const ok=chosen.includes(i),cant=!ok&&p.c>budget;
   return `<div class="prj ${ok?'ok':''} ${cant?'no':''}" onclick="mPick(${i})"><div class="e">${p.e}</div><div class="t">${p.t}</div><div class="c">${ok?'✅ approved':p.c+' million'}</div></div>`}).join('')}
-function mPick(i){if(chosen.includes(i)||PRJ[i].c>budget)return;chosen.push(i);budget-=PRJ[i].c;mRender();const p=PRJ[i];
-  const c=(p.cit2&&Math.random()<.6)?p.cit2:p.cit;$('cit').innerHTML=`<span class="w">💬 ${c[0]}</span>"${c[1]}"`;stopT('mTimer')}
+let mPending=false;
+function mPick(i){if(chosen.includes(i)||PRJ[i].c>budget)return;if(mPending){mMayor=mTurns.next();mWhoShow()}chosen.push(i);budget-=PRJ[i].c;mRender();const p=PRJ[i];
+  const c=(p.cit2&&Math.random()<.6)?p.cit2:p.cit;$('cit').innerHTML=`<span class="w">💬 ${c[0]}</span>"${c[1]}"`;stopTimer('mTimer');mPending=true;
+  $('mWho').innerHTML=`🏛️ <b>${esc(P[mMayor])}</b>, the citizens are talking! Defend your decision.`}
 function mDefend(){timer('mTimer',45)}
+function mWin(){if(!mPending)return;pts(mMayor,1);stopTimer('mTimer');const prev=P[mMayor];mMayor=mTurns.next();mPending=false;hl([mMayor]);$('mWho').innerHTML=`👍 +1 for Mayor ${esc(prev)}! Now Mayor <b>${esc(P[mMayor])}</b>: choose a project.`}
 function mUndo(){const i=chosen.pop();if(i===undefined)return;budget+=PRJ[i].c;mRender();$('cit').innerHTML='<span class="w">💬 Citizens</span>Changed your mind? Why?'}
-function mEnd(){stopT('mTimer');$('mGame').classList.add('hidden');$('mBridge').classList.remove('hidden');
-  $('mSummary').innerHTML=chosen.length?`Your term: ${chosen.map(i=>PRJ[i].e).join(' ')}<br><span style="font-size:26px">Which project had the biggest impact? Positive or negative?</span>`:'You didn\'t build anything! 😅 Is that a good mayor?'}
+function mEnd(){stopTimer('mTimer');hl([]);$('mGame').classList.add('hidden');$('mBridge').classList.remove('hidden');
+  $('mSummary').innerHTML=chosen.length?`The city now: ${chosen.map(i=>PRJ[i].e).join(' ')}<br><span style="font-size:26px">Which project had the biggest impact? Positive or negative?</span>`:'Nobody built anything! 😅 Is that a good mayor?'}
+function mAsk(){if(!askT)askT=makeTurns();const s=askT.next();spinTo(s,()=>{$('mQ').innerHTML=`<b>${esc(P[s])}</b>: what is changing in your city right now?<br><small>Is it having a positive or a negative impact on your life? Why?</small>`})}
 
-/* ===== B · Taboo ===== */
-const TAB=[
- ['traffic',['cars','road','slow','jam']],['traffic jam',['cars','stop','slow','traffic']],['pollution',['dirty','air','smoke','environment']],
- ['smoke',['fire','cigarette','gray','pollution']],['noise',['loud','sound','ears','quiet']],['trash',['garbage','throw','bin','street']],
- ['graffiti',['wall','paint','art','spray']],['concrete',['cement','gray','building','hard']],['space',['room','big','empty','area']],
- ['land',['ground','earth','build','country']],['air',['breathe','oxygen','wind','pollution']],['crowds',['people','many','busy','group']],
- ['megacity',['big','million','city','Tokyo']],['construction',['build','workers','building','project']]];
-let tDeck=[],tCur=null,tCnt=0,tStudentDescribes=true,tRunning=false;
-function tInit(){tDeck=shuffle(TAB);tCnt=0;$('tCnt').textContent=0;tDraw();tLabel()}
-function tLabel(){$('tWho').innerHTML=tStudentDescribes?`🙋 <b>${stu()}</b> describes · 🧑‍🏫 Teacher guesses`:`🧑‍🏫 <b>Teacher</b> describes · 🙋 ${stu()} guesses`;
-  $('tcard').classList.toggle('cover',!tStudentDescribes);$('tAfter').textContent=''}
-function tDraw(){if(!tDeck.length)tDeck=shuffle(TAB);tCur=tDeck.pop();$('tWord').textContent=tCur[0];$('tBan').textContent=tCur[1].join(' · ')}
-function tStart(){tCnt=0;$('tCnt').textContent=0;tRunning=true;$('tAfter').textContent='';timer('tTimer',60,()=>{tRunning=false;
-  $('tAfter').innerHTML=`⏰ ${tCnt} words!<br><small>Which urban problem is the worst in your city? Why?</small>`})}
-function tGot(){tCnt++;$('tCnt').textContent=tCnt;pts(0,1);tDraw()}
-function tSkip(){tDraw()}
-function tSwap(){tStudentDescribes=!tStudentDescribes;stopT('tTimer');tCnt=0;$('tCnt').textContent=0;tDraw();tLabel()}
+/* ===== B · City Clues ===== */
+const CL=[
+ ['traffic',['🚗 Cars, buses, taxis… on the streets.','⏰ It\'s terrible at 6 p.m.','🐌 With a lot of it, everything is slow.']],
+ ['traffic jam',['🛑 You can\'t move.','🚗🚗🚗🚗 A long line of cars.','😤 "Sorry I\'m late! I was in a ___!"']],
+ ['pollution',['🏭 It comes from factories and cars.','🌍 It\'s bad for the environment.','😷 Dirty air, dirty water…']],
+ ['smoke',['🔥 It comes from fire.','🚬 Cigarettes make it too.','☁️ It\'s gray and it goes up.']],
+ ['noise',['👂 You hear it all the time in a big city.','🔊 Loud sounds you don\'t like.','😴 It makes it hard to sleep.']],
+ ['trash',['🗑️ You throw it in a bin.','🍌 Old food, plastic, paper…','🐀 In the street, it\'s ugly and dirty.']],
+ ['graffiti',['🧱 You see it on walls.','🎨 Some people say it\'s art.','🖌️ People make it with spray paint.']],
+ ['concrete',['🏗️ Buildings and sidewalks are made of it.','⬜ It\'s gray and very hard.','🌳 The opposite of green areas.']],
+ ['space',['📦 In a big city, there isn\'t much of it.','🏠 Small apartments don\'t have a lot of it.','↔️ Room to move or to put things.']],
+ ['land',['🌱 You can build on it or grow food on it.','💰 In the city center, it\'s very expensive.','🌎 The ground: not the sea, not the sky.']],
+ ['crowds',['👥 Lots and lots of people together.','🚇 You see them on the subway at 8 a.m.','🎉 …and at concerts and big events.']],
+ ['air',['🫁 You breathe it.','🌬️ You can\'t see it, but you need it.','🌫️ In big cities, it isn\'t very clean.']]];
+let vDeck=[],vI=0,vShown=0,vDone=false;const VR=8;
+function vInit(){vDeck=shuffle(CL).slice(0,VR);vI=0;$('vGame').classList.remove('hidden');$('vEnd').classList.add('hidden');vRender()}
+function vRender(){const c=vDeck[vI];vShown=1;vDone=false;hl([]);$('vProg').textContent=`Word ${vI+1} / ${vDeck.length}`;$('vWord').textContent='';$('vTask').innerHTML='Who knows? Say it! 🙋';$('vWinners').innerHTML='';
+  $('vClues').innerHTML=c[1].map((t,i)=>`<div class="clue ${i<1?'on':''}" id="vc${i}"><span class="n">${i+1}</span>${t}</div>`).join('');vButtons()}
+function vClue(){if(vDone||vShown>=3)return;$('vc'+vShown).classList.add('on');vShown++;vButtons()}
+const vPts=()=>4-vShown;
+function vButtons(){if(vDone)return;$('vWinners').innerHTML=P.map((n,i)=>`<button class="btn g" onclick="vWinner(${i})">🙋 ${esc(n)} +${vPts()}</button>`).join('')}
+function vWinner(i){if(vDone)return;vDone=true;pts(i,vPts());hl([i]);vReveal();$('vTask').innerHTML=`🎉 +${vPts()} for <b>${esc(P[i])}</b>!<br><small>Now make a sentence about your city with this word.</small>`}
+function vReveal(){[0,1,2].forEach(i=>$('vc'+i).classList.add('on'));$('vWord').textContent=vDeck[vI][0];$('vWinners').innerHTML=vDone?'':$('vWinners').innerHTML}
+function vNext(){if(vI<vDeck.length-1){vI++;vRender()}else{hl([]);$('vWin').innerHTML=`Top detective: <b style="color:var(--acc)">${leaders().map(esc).join(' & ')}</b>`;$('vGame').classList.add('hidden');$('vEnd').classList.remove('hidden')}}
 
 /* ===== C · grammar ===== */
-const STEPN=['1 · Two cities','2 · Sort','3 · Look closer','4 · The scale','5 · Rate my city'];let step=1;
-$('steps').innerHTML=STEPN.map((s,i)=>`<button id="sb${i+1}" onclick="go(${i+1})">${s}</button>`).join('');
-function go(n){step=Math.max(1,Math.min(5,n));document.querySelectorAll('.st').forEach(s=>s.classList.toggle('hidden',+s.dataset.s!==step));
-  STEPN.forEach((_,i)=>$('sb'+(i+1)).classList.toggle('on',i+1===step));if(step===5&&!$('dare').textContent)dNew()}
+const GS=stepper('gsteps','gs',['1 · Two cities','2 · Sort','3 · Look closer','4 · The scale','5 · Rate my city'],n=>{if(n===4){if(scWho<0)scWho=scTurns.next();hl([scWho]);$('scWho').innerHTML=`<b>${esc(P[scWho])}</b>: say the order. The teacher clicks the words from MOST to LEAST.`}if(n===5&&!$('dare').innerHTML)dNew()});
 const NOTES=[
  ['m','There are <span class="q1">so many</span> cars. 🚗🚗🚗'],['s','There are <span class="q1">very few</span> cars. 🚗'],
  ['m','There\'s <span class="q1">so much</span> traffic, every day!'],['s','There\'s <span class="q1">almost no</span> traffic.'],
@@ -298,51 +431,60 @@ const NOTES=[
 let ni=0;
 function cReset(){ni=0;$('cityM').innerHTML='';$('cityS').innerHTML='';NOTES.forEach((n,i)=>$(n[0]==='m'?'cityM':'cityS').insertAdjacentHTML('beforeend',`<div class="ln" id="ln${i}">• ${n[1]}</div>`));$('cBtn').disabled=false}
 function cNext(){if(ni>=NOTES.length)return;$('ln'+ni).classList.add('on');ni++;if(ni>=NOTES.length)$('cBtn').disabled=true}
-cReset();
-const QS=[['so many',1],['several',1],['a few',1],['very few',1],['so much',2],['a little',2],['very little',2],['almost all of',3],['almost no',3],['almost none',3],['a lot of',3]];
-let qOrder=shuffle(QS.map((_,i)=>i)),qSel=null,qPlaced={};
-function qRender(){const left=qOrder.filter(i=>!qPlaced[i]);
-  $('qchips').innerHTML=left.map(i=>`<span class="qch ${qSel===i?'sel':''}" onclick="qPick(${i})">${QS[i][0]}</span>`).join('')||'<div class="fb" style="color:var(--grn)">🎉 All sorted!</div>';
-  [1,2,3].forEach(b=>$('in'+b).innerHTML=Object.keys(qPlaced).filter(i=>QS[i][1]===b).map(i=>QS[i][0]).join(' · '))}
-function qPick(i){qSel=i;$('sFb').textContent='';qRender()}
-function drop(b){if(qSel===null){$('sFb').innerHTML='<span style="color:var(--muted)">First click a word, then a box.</span>';return}
-  if(QS[qSel][1]===b){qPlaced[qSel]=1;$('sFb').innerHTML='<span style="color:var(--grn)">✅ Right! Make a sentence with it.</span>'}
-  else{const w=QS[qSel][0];$('sFb').innerHTML=`<span style="color:var(--red)">❌ Hmm… can you say "${w} cars"? "${w} traffic"? Try again!</span>`}
-  qSel=null;qRender()}
-qRender();
+const QS=[['so many',0],['several',0],['a few',0],['very few',0],['so much',1],['a little',1],['very little',1],['almost all of',2],['almost no',2],['almost none',2],['a lot of',2]];
+const QB=[{t:'🚗🚗 count nouns',s:'cars, parks, people, walls…',c:'#dde9f9'},{t:'🌫️ noncount nouns',s:'traffic, noise, graffiti, space…',c:'#f4e3fb'},{t:'🔀 both',s:'works with count and noncount',c:'#fff1cf'}];
 const QA=[
  ['"so many cars" but "so much traffic". Why?','cars = count · traffic = noncount'],
  ['Can you say "traffics" or "a traffic"?','No! Noncount: no -s, no "a"'],
  ['"a few parks" or "very few parks": which is more positive?','a few 🙂 · very few = not enough 🙁'],
  ['"almost no graffiti" and "almost none". What\'s different?','none = no noun after it'],
- ['"There are a lot of ___" — cars or traffic?','both! a lot of = count + noncount'],
+ ['"There are a lot of ___": cars or traffic?','both! a lot of = count + noncount'],
  ['Correct it: "I don\'t have so many time."','so much time (time = noncount)'],
  ['Correct it: "There are a few work for young people."','a little work / a few jobs']];
-$('qa').innerHTML=QA.map((q,i)=>`<div class="q">❓ ${q[0]}<span class="a" id="qa${i}">${q[1]}</span><button onclick="document.getElementById('qa${i}').style.visibility='visible'">answer</button></div>`).join('');
-/* scale */
 const SC=[['almost all of',1],['so many / so much',2],['a lot of',2],['several',3],['a few / a little',4],['very few / very little',5],['almost no',6],['almost none',6]];
-let scPlaced=[];
-function scReset(){scPlaced=[];$('scFb').textContent='';scRender()}
+let scPlaced=[],scMix=null,scTurns,scWho=-1,scDone=false;
+function scReset(){scPlaced=[];scDone=false;$('scFb').textContent='';scRender()}
 function scRender(){$('scale').innerHTML=scPlaced.map(i=>`<div class="slot">${SC[i][0]}</div>`).join('')||'<div class="slot" style="opacity:.5">…</div>';
-  $('scaleChips').innerHTML=shuffleOnce().filter(i=>!scPlaced.includes(i)).map(i=>`<span class="qch" onclick="scAdd(${i})">${SC[i][0]}</span>`).join('')}
-let scMix=null;function shuffleOnce(){if(!scMix)scMix=shuffle(SC.map((_,i)=>i));return scMix}
+  if(!scMix)scMix=shuffle(SC.map((_,i)=>i));$('scaleChips').innerHTML=scMix.filter(i=>!scPlaced.includes(i)).map(i=>`<span class="qch" onclick="scAdd(${i})">${SC[i][0]}</span>`).join('')}
 function scAdd(i){scPlaced.push(i);scRender()}
 function scCheck(){if(scPlaced.length<SC.length){$('scFb').innerHTML='<span style="color:var(--muted)">Place all the words first!</span>';return}
   let ok=true;for(let k=1;k<scPlaced.length;k++)if(SC[scPlaced[k]][1]<SC[scPlaced[k-1]][1])ok=false;
-  $('scFb').innerHTML=ok?'<span style="color:var(--grn)">🎉 Perfect scale! +2</span>':'<span style="color:var(--red)">❌ Not quite. Which one has more?</span>';if(ok)pts(0,2)}
-scRender();
-/* rate my city */
+  $('scFb').innerHTML=ok?`<span style="color:var(--grn)">🎉 Perfect scale! +2 for ${esc(P[scWho])}</span>`:'<span style="color:var(--red)">❌ Not quite. Which one has more?</span>';if(ok&&!scDone){scDone=true;pts(scWho,2)}}
 const TOPICS=[['traffic',2],['parks',1],['noise',2],['graffiti',2],['buses',1],['trash',2],['bike lanes',1],['green space',2],['tourists',1],['pollution',2],['parking spaces',1],['construction',2]];
 const QUA=[['so many',1],['so much',2],['several',1],['a few',1],['a little',2],['very few',1],['very little',2],['almost no',3],['almost all of the',3],['a lot of',3]];
-let dStudent=true,dCur=null;
-function dNew(){const t=TOPICS[Math.floor(Math.random()*TOPICS.length)];const q=QUA[Math.floor(Math.random()*QUA.length)];dCur={t,q};
-  $('dare').innerHTML=`<span>📍 ${dStudent?'your city':'the teacher\'s city'}</span><span>${t[0]}</span><span class="qq">${q[0]}</span>`;
-  $('dWho').innerHTML=dStudent?`🙋 <b>${stu()}</b> makes the sentence`:`🧑‍🏫 <b>Teacher</b> makes the sentence · ${stu()} checks it!`;
-  $('dTask').innerHTML=dStudent?'Make a true sentence about your city!<br><small>…or is it impossible? 🤔</small>':`${stu()}: is the teacher's sentence correct? True?`;timer('dTimer',30)}
+let dTurns,dCur=null,dWho=-1;
+function dNew(){if(!dTurns)dTurns=makeTurns();dWho=dTurns.next();hl([dWho]);const t=pick(TOPICS),q=pick(QUA);dCur={t,q};
+  $('dare').innerHTML=`<span>📍 ${esc(P[dWho])}'s city</span><span>${t[0]}</span><span class="qq">${q[0]}</span>`;
+  $('dWho').innerHTML=`🎯 <b>${esc(P[dWho])}</b> makes the sentence`;
+  $('dTask').innerHTML='Make a true sentence about your city!<br><small>…or is it impossible? 🤔 Others: say "Impossible!" if it is! (+2)</small>';timer('dTimer',30)}
 function dCheck(){const {t,q}=dCur;const ok=q[1]===3||q[1]===t[1];
   $('dTask').innerHTML=ok?`✅ Possible! "${t[0]}" is ${t[1]===1?'count':'noncount'} and "${q[0]}" works.`:`🚫 Impossible! "${t[0]}" is ${t[1]===1?'count':'noncount'}. You can't say "${q[0]} ${t[0]}". Spot it = +2!`}
-function dOk(){pts(dStudent?0:1,1);dNew()}
-function dSwap(){dStudent=!dStudent;dNew()}
+function dOk(){pts(dWho,1);dNew()}
+
+/* ===== D · City Report ===== */
+const PROBS=[['🚗','traffic'],['🌫️','pollution'],['🔊','noise'],['🗑️','trash'],['🎨','graffiti'],['🏗️','construction'],['👥','crowds'],['🌳','not enough green space'],['🏠','expensive housing'],['🚌','bad public transportation'],['🅿️','no parking spaces'],['🔥','heat (so much concrete!)']];
+const QBANK=['so many','so much','a lot of','several','a few','a little','very few','very little','almost no','almost none','almost all of'];
+let rOrder=[],rI=0,rCur=null,rQn=0,rUsed=[],rDeck=[];
+function rInit(){rOrder=shuffle(P.map((_,i)=>i));if(rOrder.length<3&&VIP())rOrder=[students()[0],teacherIdx,students()[0]];rDeck=shuffle(PROBS);rI=0;rUsed=[];
+  $('rBank').innerHTML=QBANK.map(q=>`<span>${q}</span>`).join('');$('rGame').classList.remove('hidden');$('rEnd').classList.add('hidden');rRender()}
+const mayorOf=i=>rOrder[(i+1)%rOrder.length]===rOrder[i]?rOrder.find(x=>x!==rOrder[i]):rOrder[(i+1)%rOrder.length];
+function rRender(){const rep=rOrder[rI],may=mayorOf(rI);rCur=null;rQn=0;$('rQ').textContent=0;stopTimer('rTimer');hl([rep]);
+  $('rRound').textContent=`Report ${rI+1} / ${rOrder.length}`;$('rRoles').innerHTML=`📰 Reporter: <b>${esc(P[rep])}</b> · 🏛️ Mayor: <b>${esc(P[may])}</b>`;
+  $('rProb').textContent='🎲 ?';$('rTask').innerHTML=`${esc(P[rep])}: roll a problem, then talk about it in <b>your</b> city.<br><small>How bad is it? What impact does it have on people's lives?</small>`}
+function rRoll(){let k=0;const iv=setInterval(()=>{const p=rDeck[(k+rI*3)%rDeck.length];$('rProb').textContent=p[0]+' '+p[1];if(++k>9){clearInterval(iv);rCur=p;if(!rUsed.includes(p))rUsed.push(p)}},90)}
+function rReport(){hl([rOrder[rI]]);timer('rTimer',45)}
+function rQuant(){rQn++;$('rQ').textContent=rQn;pts(rOrder[rI],1)}
+function rFix(){const may=mayorOf(rI);hl([may]);$('rTask').innerHTML=`🏛️ <b>${esc(P[may])}</b>, you're the mayor: how can we fix it?<br><small>${esc(P[rOrder[rI]])}: give 1, 2 or 3 stars ⭐</small>`;timer('rTimer',30)}
+function rStar(){pts(mayorOf(rI),1);$('rTask').innerHTML+=' ⭐'}
+function rNext(){if(rI<rOrder.length-1){rI++;rRender()}else{stopTimer('rTimer');hl([]);$('rGame').classList.add('hidden');$('rEnd').classList.remove('hidden');rankReset()}}
+let rankSel=[];
+function rankReset(){rankSel=[];rankRender()}
+function rankRender(){const list=PROBS;$('rank').innerHTML=list.map((p,i)=>{const k=rankSel.indexOf(i);return `<div class="it ${k>=0?'on':''}" onclick="rankPick(${i})">${k>=0?`<div class="p">${k+1}</div>`:''}${p[0]} ${p[1]}</div>`}).join('');
+  $('rankTask').innerHTML=rankSel.length===3?`🥇 ${list[rankSel[0]][1]} · 🥈 ${list[rankSel[1]][1]} · 🥉 ${list[rankSel[2]][1]}<br><small>How can the city fix problem number 1? Everybody: one idea!</small>`:''}
+function rankPick(i){const k=rankSel.indexOf(i);if(k>=0)rankSel.splice(k,1);else if(rankSel.length<3)rankSel.push(i);rankRender()}
+function ONTAB(t){if(t==='cover'&&mMayor>=0&&!$('mGame').classList.contains('hidden'))hl([mMayor]);if(t==='gram')GS.go(GS.n);if(t==='speak'&&rOrder.length&&!$('rGame').classList.contains('hidden'))hl([rOrder[rI]])}
+
+function INIT(){scTurns=makeTurns();mInit();vInit();cReset();sorter('qchips','qbins','sFb',QS,QB,w=>`❌ Hmm… can you say "${w} cars"? "${w} traffic"? Try again!`);ccq('ccq',QA);scReset();rInit();GS.go(1);}
 </script>
 </body>
 </html>
