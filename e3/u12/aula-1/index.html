@@ -566,7 +566,7 @@ const RULES=[
  ['After <b>everyone / nobody</b>, the verb is',['singular (was)','plural (were)'],0],
  ['<b>-one</b> and <b>-body</b> mean',['the same','different things'],0]];
 let rDone={};
-function rInit(){rDone={};$('rFb').textContent='';$('rules').innerHTML=RULES.map((r,i)=>`<div class="rule" id="ru${i}"><span>${r[0]}</span><span class="blank" id="rb${i}">?</span><span class="opts">${r[1].map((o,k)=>`<button onclick="rPick(${i},${k})">${o}</button>`).join('')}</span></div>`).join('')}
+function rInit(){rDone={};$('rFb').textContent='';$('rules').innerHTML=RULES.map((r,i)=>`<div class="rule" id="ru${i}"><span>${r[0]}</span><span class="blank" id="rb${i}">?</span><span class="opts">${shuffle(r[1].map((o,k)=>[o,k])).map(([o,k])=>`<button onclick="rPick(${i},${k})">${o}</button>`).join('')}</span></div>`).join('')}
 function rPick(i,k){const r=RULES[i];if(k===r[2]){rDone[i]=1;$('rb'+i).textContent=r[1][k];$('ru'+i).classList.add('ok');
   $('rFb').innerHTML=Object.keys(rDone).length===RULES.length?'<span style="color:var(--grn)">🕵️ Case closed! Now check with exercise 3A in the book.</span>':''}
   else{$('rFb').innerHTML=`<span style="color:var(--red)">❌ Not "${r[1][k]}". Look at the story again!</span>`}}

@@ -252,7 +252,7 @@ function showTab(t){document.querySelectorAll('#tabs button').forEach(x=>x.class
 /* reusable: CCQ list + rule builder + sorter */
 function ccq(boxId,list){$(boxId).innerHTML=list.map((q,i)=>`<div class="q">❓ <span>${q[0]}</span><span class="a" id="${boxId}a${i}">${q[1]}</span><button onclick="document.getElementById('${boxId}a${i}').style.visibility='visible'">answer</button></div>`).join('')}
 function rules(boxId,fbId,list,doneMsg){let done={};$(fbId).textContent='';
-  $(boxId).innerHTML=list.map((r,i)=>`<div class="rule" id="${boxId}r${i}"><span>${r[0]}</span><span class="blank" id="${boxId}b${i}">?</span><span class="opts">${r[1].map((o,k)=>`<button data-i="${i}" data-k="${k}">${o}</button>`).join('')}</span>${r[3]?`<span>${r[3]}</span>`:''}</div>`).join('');
+  $(boxId).innerHTML=list.map((r,i)=>`<div class="rule" id="${boxId}r${i}"><span>${r[0]}</span><span class="blank" id="${boxId}b${i}">?</span><span class="opts">${shuffle(r[1].map((o,k)=>[o,k])).map(([o,k])=>`<button data-i="${i}" data-k="${k}">${o}</button>`).join('')}</span>${r[3]?`<span>${r[3]}</span>`:''}</div>`).join('');
   $(boxId).querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,k=+b.dataset.k,r=list[i];
     if(k===r[2]){done[i]=1;$(boxId+'b'+i).textContent=r[1][k];$(boxId+'r'+i).classList.add('ok');$(fbId).innerHTML=Object.keys(done).length===list.length?`<span style="color:var(--grn)">${doneMsg}</span>`:''}
     else $(fbId).innerHTML=`<span style="color:var(--red)">❌ Not "${r[1][k]}". Look at the examples again!</span>`})}
