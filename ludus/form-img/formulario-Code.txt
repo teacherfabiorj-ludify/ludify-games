@@ -1,0 +1,128 @@
+// LUDUS one-shot — The Long Night at Coldharbour
+// Monta o formulário de criação de personagem (mestre). Jack, 26/12/2026.
+// v3 (27/12): sem item pessoal, sem linhagem, sem seção do personagem pronto; kit da one-shot (Fábio:
+// o que não pesa na narrativa nem no jogo de uma noite sai).
+// v2 (26/12, 17h40): tudo em inglês E português (Fábio: aluno básico precisa entender o que se pede);
+// a escolha com imagem virou UMA imagem-mosaico logo acima da pergunta (antes eram 5 imagens empilhadas
+// e a pergunta no rodapé, e o lead subia e descia para lembrar qual era qual).
+// Rodar: Executar > criarFormulario. Os links saem no Registro de execução.
+// Para cada mesa: faça uma cópia do formulário no Drive e ponha a data no título.
+
+var IMG = 'https://teacherfabiorj-ludify.github.io/ludify-games/ludus/form-img/';
+
+function img_(form, file, title, help, width) {
+  var blob = UrlFetchApp.fetch(IMG + file).getBlob();
+  var it = form.addImageItem().setImage(blob).setTitle(title).setWidth(width || 640)
+    .setAlignment(FormApp.Alignment.CENTER);
+  if (help) it.setHelpText(help);
+  return it;
+}
+
+function criarFormulario() {
+  var form = FormApp.create('The Long Night at Coldharbour — Create your character');
+  form.setDescription(
+    'A free LUDUS one-shot: three hours, in English, a story about one winter night in a mountain village. ' +
+    'Here you choose your character before the table. It takes about 10 minutes.\n\n' +
+    'Uma one-shot gratuita do LUDUS: três horas, em inglês, uma história sobre uma noite de inverno numa vila na montanha. ' +
+    'Aqui você escolhe seu personagem antes da mesa. Leva uns 10 minutos.');
+  form.setProgressBar(true);
+  form.setCollectEmail(false);
+
+  // ---------- 1 · About you
+  form.addSectionHeaderItem().setTitle('1 · About you / Sobre você');
+  form.addTextItem().setTitle('Your name / Seu nome').setRequired(true);
+  form.addTextItem().setTitle('Your e-mail / Seu e-mail').setRequired(true)
+    .setValidation(FormApp.createTextValidation().requireTextIsEmail().build());
+  form.addTextItem().setTitle('Your WhatsApp / Seu WhatsApp').setHelpText('With area code. / Com DDD.').setRequired(true);
+
+  // ---------- 2 · Choose your character
+  var pb2 = form.addPageBreakItem().setTitle('2 · Choose your character / Escolha seu personagem')
+    .setHelpText('All of you are apprentices of the Wardens of the Concord, on your first real job. Pick one of the five ready characters, or make your own.\n' +
+      'Todos vocês são aprendizes dos Wardens do Concord, no primeiro trabalho de verdade. Escolha um dos cinco personagens prontos ou crie o seu.');
+  img_(form, 'escolha-herois.jpg', 'The five ready characters / Os cinco personagens prontos', '', 640);
+  var choose = form.addMultipleChoiceItem()
+    .setTitle('Who do you want to play? / Quem você quer jogar?')
+    .setHelpText('The number matches the picture above. / O número é o da imagem acima.')
+    .setRequired(true);
+
+  // ---------- 4 · Who are you
+  var pb4 = form.addPageBreakItem().setTitle('3 · Who are you? / Quem é você?');
+  form.addTextItem().setTitle("Your character's name / O nome do seu personagem").setRequired(true);
+  form.addMultipleChoiceItem().setTitle('Pronouns / Pronomes')
+    .setChoiceValues(['he (ele)', 'she (ela)', 'they (elu)']).setRequired(true);
+  img_(form, 'escolha-folk.jpg', 'The five Folk / Os cinco povos', '', 640);
+  var folk = form.addMultipleChoiceItem()
+    .setTitle('Your Folk (your people) / Seu Folk (o seu povo)')
+    .setHelpText('Each Folk has one trait of its own. / Cada povo tem uma característica própria.')
+    .setRequired(true);
+
+  // ---------- 6 · Your animal (Hybrid)
+  var pb6 = form.addPageBreakItem().setTitle('4 · Your animal (Hybrid) / Seu animal (Hybrid)');
+  form.addTextItem().setTitle('Which animal? / Qual animal?').setRequired(true);
+  form.addTextItem().setTitle("Your animal's gift, in one sentence / O dom do seu animal, numa frase").setRequired(true)
+    .setHelpText('A sense or a fact of your body, never a power. Example: "I hear what people say two rooms away."\n' +
+      'Um sentido ou um traço do corpo, nunca um poder. Exemplo: "Ouço o que dizem a dois cômodos de distância." Pode escrever em português.');
+
+  // ---------- 7 · Your role
+  var pb7 = form.addPageBreakItem().setTitle('5 · Your role and your flame / Seu papel e sua chama');
+  form.addMultipleChoiceItem().setTitle('Your Archetype (your role) / Seu arquétipo (o seu papel)').setRequired(true)
+    .setHelpText('Each one carries three things for the night. / Cada um carrega três coisas para a noite.')
+    .setChoiceValues([
+      'Vanguard — goes first and protects the others / vai na frente e protege os outros. Carries / Leva: a shield, a torch, a heavy cloak.',
+      'Diplomat — talks, finds out what people want / conversa, descobre o que as pessoas querem. Carries / Leva: a wooden staff, bandages and splints, flint and steel.',
+      'Strategist — works out what is really going on / descobre o que está acontecendo de verdade. Carries / Leva: a short sword, a map of the Goat Road, chalk and a notebook.',
+      'Scout — notices danger before anyone else / percebe o perigo antes de todo mundo. Carries / Leva: a bow and arrows, a hunting knife, a rope.']);
+  form.addMultipleChoiceItem().setTitle('Your flame / Sua chama').setRequired(true)
+    .setHelpText('Burning is the quiet, invisible magic of this coast. You were born with one colour. A spark is small and free; your taper is stronger: you roll for it, once per scene, with the Focus of your colour.\n' +
+      'Burning é a magia discreta e invisível desta costa. Você nasceu com uma cor. O spark é pequeno e livre; o taper é mais forte: você rola os dados para ele, uma vez por cena, com o Focus da sua cor. ' +
+      'Dica: a chama que combina com o seu arquétipo faz o seu melhor número e a sua magia rolarem juntos.')
+    .setChoiceValues([
+      'Red · Courage — spark: what you touch holds still or grows warm · taper: your body, or what you touch, becomes very hard to break / o que você toca fica firme ou esquenta · seu corpo, ou o que você toca, fica muito difícil de quebrar',
+      'Yellow · Empathy — spark: send one wordless feeling to a person you see · taper: take the fear or the rage off one person for a moment / manda um sentimento sem palavras · tira o medo ou a raiva de alguém por um instante',
+      'Blue · Wit — spark: feel the last thing done to an object · taper: see how a thing was made, and where it fails / sente a última coisa feita com um objeto · vê como algo foi feito e onde ele falha',
+      'Green · Instinct — spark: one fact about a living thing · taper: hold a hurt body together / um fato sobre um ser vivo · segura um corpo ferido']);
+
+  // ---------- 8 · Your Focus
+  var pb8 = form.addPageBreakItem().setTitle('6 · Your Focus / Seus Focus');
+  form.addGridItem().setTitle('Put +2, +1, 0 and −1 — one number on each Focus / Coloque +2, +1, 0 e −1 — um número em cada Focus')
+    .setHelpText('Courage = step into danger, fight · Empathy = people, help, talk · Instinct = notice and react · Wit = think, solve, make.\n' +
+      'Courage = encarar o perigo, lutar · Empathy = pessoas, ajudar, conversar · Instinct = perceber e reagir · Wit = pensar, resolver, fabricar.\n' +
+      'Tip / Dica: +2 on your Archetype\'s Focus (Vanguard = Courage, Diplomat = Empathy, Strategist = Wit, Scout = Instinct). Each number only once / Cada número só uma vez.')
+    .setRows(['Courage', 'Empathy', 'Instinct', 'Wit'])
+    .setColumns(['+2', '+1', '0', '−1'])
+    .setValidation(FormApp.createGridValidation().requireLimitOneResponsePerColumn().build())
+    .setRequired(true);
+
+  // ---------- 9 · What you look like
+  var pb9 = form.addPageBreakItem().setTitle('7 · What you look like / Como você é');
+  form.addParagraphTextItem().setTitle('Describe your character / Descreva seu personagem').setRequired(true)
+    .setHelpText('Age, hair, eyes, clothes, anything that stands out. We use it to draw your portrait.\n' +
+      'Idade, cabelo, olhos, roupa, o que chamar atenção. Usamos para desenhar o retrato. Pode responder em português.');
+
+  // ---------- 8 · Before the table
+  var pb10 = form.addPageBreakItem().setTitle('8 · Before the table / Antes da mesa');
+  form.addParagraphTextItem().setTitle('Anything you would rather not see in the story? (optional) / Algo que você prefere não ver na história? (opcional)')
+    .setHelpText('It is a dark winter tale with monsters. Tell us if a theme is a no for you.\n' +
+      'É uma história sombria de inverno, com monstros. Diga se algum tema não é bom para você.');
+  form.addMultipleChoiceItem().setTitle('Have you ever played a tabletop RPG? / Você já jogou RPG de mesa?').setRequired(true)
+    .setChoiceValues(['Never / Nunca', 'A few times / Algumas vezes', 'I play often / Jogo sempre']);
+
+  // ---------- navegação
+  choose.setChoices([
+    choose.createChoice('1 · Liam Holloway — Vanguard, red / vermelha', pb10),
+    choose.createChoice('2 · Edric Thorne — Strategist, blue / azul', pb10),
+    choose.createChoice('3 · Ottilie Finch — Scout, green / verde', pb10),
+    choose.createChoice('4 · Rowan Ivel — Diplomat, yellow / amarela', pb10),
+    choose.createChoice('5 · Nyssa Mourne — Vanguard, red / vermelha', pb10),
+    choose.createChoice('I want to make my own character / Quero criar o meu personagem', pb4)]);
+  folk.setChoices([
+    folk.createChoice('Human — Kinship Everywhere: a relative or acquaintance wherever you go / parentes ou conhecidos em todo lugar', pb7),
+    folk.createChoice('Wickborn — The Old Sense: you feel magic used near you / você sente a magia usada por perto', pb7),
+    folk.createChoice('Greenkept — Green Memory: you can tell how long a place has been the way it is / você sabe há quanto tempo um lugar é como é', pb7),
+    folk.createChoice('Duskborn — Nightsight: you see in poor light; full sun tires your eyes / você enxerga na pouca luz; o sol forte cansa seus olhos', pb7),
+    folk.createChoice('Hybrid — an animal\'s shape and senses; you write your own gift / forma e sentidos de um animal; você escreve o seu dom', pb6)]);
+
+  form.setConfirmationMessage('Thank you! Your character is on its way. See you at the table.\nObrigado! Seu personagem está a caminho. Até a mesa.');
+  Logger.log('Editar: ' + form.getEditUrl());
+  Logger.log('Responder: ' + form.getPublishedUrl());
+}
