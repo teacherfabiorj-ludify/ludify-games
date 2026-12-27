@@ -42,14 +42,21 @@ export const TRAITS={Human:["Kinship Everywhere","Name one distant relation or o
   "Elf-touched":["Elf-touched","A trace of an elven sense — enough to notice something, never enough to be sure of it."]};
 export const ARCH_FOCUS={Vanguard:{Courage:2,Instinct:1,Empathy:0,Wit:-1},Diplomat:{Empathy:2,Wit:1,Instinct:0,Courage:-1},
   Strategist:{Wit:2,Instinct:1,Empathy:0,Courage:-1},Scout:{Instinct:2,Courage:1,Wit:0,Empathy:-1}};
-export const ARCH_KIT={Vanguard:[["Shield","L"],["Heavy coat","M"]],Diplomat:[["Walking cane","M"],["Sealed letter","S"]],
-  Strategist:[["Leather bracer","S"],["Map of the coast","S"]],Scout:[["Hunting knife","M"],["Rope","M"]]};
+// Kit da ONE-SHOT de Coldharbour (Jack, 27/12/2026, pedido do Fábio): três itens úteis na noite do cerco,
+// com a arma que aparece nos retratos. O kit da Tallow Coast (bengala, carta selada...) e o item pessoal
+// são de campanha e não servem numa noite só. Item nunca mexe em dado (regra do core): só permite na ficção.
+// ATENÇÃO: a ficha do Ace no repositório puxa o Kit do core; ele precisa abrir Kit por aventura, senão
+// este kit volta ao da campanha quando a versão dele for publicada aqui.
+export const ARCH_KIT={Vanguard:[["Shield","L"],["Torch","M"],["Heavy cloak","M"]],
+  Diplomat:[["Wooden staff","L"],["Bandages and splints","M"],["Flint and steel","S"]],
+  Strategist:[["Short sword","M"],["Map of the Goat Road","S"],["Chalk and notebook","S"]],
+  Scout:[["Bow and arrows","L"],["Hunting knife","M"],["Rope","M"]]};
 export const CHARS={
-  liam:{name:"Liam Holloway",folk:"Human",lineage:"Emberkin",bloodline:"Orc-blooded",archetype:"Vanguard",flame:"Red",quote:"I'll go first.",own:"His sister's carved whistle"},
-  edric:{name:"Edric Thorne",folk:"Wickborn",archetype:"Strategist",flame:"Blue",quote:"Wait. Something doesn't fit.",own:"A cracked brass lens"},
-  ottilie:{name:"Ottilie Finch",folk:"Hybrid",animal:"Lynx",gift:"Lynx ears: I hear quiet sounds — steps, breathing — through a closed door.",archetype:"Scout",flame:"Green",quote:"Don't move. Listen.",own:"A lynx tooth on a cord"},
-  rowan:{name:"Rowan Ivel",folk:"Greenkept",archetype:"Diplomat",flame:"Yellow",quote:"Tell me what you need.",own:"A pouch of seeds from home"},
-  nyssa:{name:"Nyssa Mourne",folk:"Duskborn",archetype:"Vanguard",flame:"Red",quote:"Night is my watch.",own:"A dented tin cup from her first watch"}
+  liam:{name:"Liam Holloway",folk:"Human",lineage:"Emberkin",bloodline:"Orc-blooded",archetype:"Vanguard",flame:"Red",quote:"I'll go first."},
+  edric:{name:"Edric Thorne",folk:"Wickborn",archetype:"Strategist",flame:"Blue",quote:"Wait. Something doesn't fit."},
+  ottilie:{name:"Ottilie Finch",folk:"Hybrid",animal:"Lynx",gift:"Lynx ears: I hear quiet sounds — steps, breathing — through a closed door.",archetype:"Scout",flame:"Green",quote:"Don't move. Listen."},
+  rowan:{name:"Rowan Ivel",folk:"Greenkept",archetype:"Diplomat",flame:"Yellow",quote:"Tell me what you need."},
+  nyssa:{name:"Nyssa Mourne",folk:"Duskborn",archetype:"Vanguard",flame:"Red",quote:"Night is my watch.",kit:[["Long knife","M"],["Torch","M"],["Heavy cloak","M"]]}
 };
 
 export function build(c){
@@ -60,7 +67,7 @@ export function build(c){
   else trait=TRAITS[c.folk];
   const folkLine=c.folk==="Human"?("Human · "+c.lineage+(c.bloodline?" · "+c.bloodline:"")):c.folk==="Hybrid"?("Hybrid · "+c.animal):c.folk;
   return {...c,folkLine,trait,fl:f,focus:c.focus||ARCH_FOCUS[c.archetype],
-    kit:[...ARCH_KIT[c.archetype].map(([n,s])=>({n,s})),{n:c.own,s:"S"}],warrant:"Full Warrant · Apprentice Warden of the Concord"};
+    kit:(c.kit||ARCH_KIT[c.archetype]).map(([n,s])=>({n,s})),warrant:"Full Warrant · Apprentice Warden of the Concord"};
 }
 
 export const STATES=["UNHARMED","HURT","INJURED","BROKEN","DOWN"];
