@@ -40,6 +40,9 @@ input[type=text]{background:var(--panel2);border:1px solid var(--line);border-ra
 .acts{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--teal);color:#062b28;font-weight:700;padding:10px 16px;border-radius:10px;display:none}
 .warn{background:rgba(244,134,52,.10);border:1px solid rgba(244,134,52,.35);border-radius:12px;padding:10px 12px;font-size:13px;margin-bottom:14px}
+.cf{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:10px 0}
+.cf label{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+.cf select,.cf input{background:var(--panel2);border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:7px 9px;font:inherit;min-width:0}
 .logo{height:34px;background:#fff;border-radius:10px;padding:3px 8px}
 </style>
 </head>
@@ -61,17 +64,51 @@ async function copy(t,msg){try{await navigator.clipboard.writeText(t);toast(msg|
 function remembered(){try{return JSON.parse(localStorage.getItem("ludus-mesas")||"[]")}catch(e){return []}}
 function remember(t,name){try{const l=remembered().filter(x=>x.t!==t);l.unshift({t,name,at:Date.now()});localStorage.setItem("ludus-mesas",JSON.stringify(l.slice(0,30)))}catch(e){}}
 
-async function makeSheet(key){
+async function makeSheet(key,custom){
   const sid=newId();
-  await setDoc(doc(db,"sheets",sid),{char:{...CHARS[key]},state:startState(),updated:serverTimestamp()});
-  return {s:sid,c:key};
+  await setDoc(doc(db,"sheets",sid),{char:custom?{...custom}:{...CHARS[key]},state:startState(),updated:serverTimestamp()});
+  return {s:sid,c:custom?"custom":key};
+}
+// Personagem criado pelo jogador no formulário (Jack, 28/12/2026): o Fábio não conseguia gerar ficha
+// para quem não escolhia um dos cinco prontos. O GM copia as respostas do formulário para cá.
+const FOLKS=["Human","Wickborn","Greenkept","Duskborn","Hybrid"],ARCHS=["Vanguard","Diplomat","Strategist","Scout"];
+const sel=(id,arr)=>'<select id="'+id+'">'+arr.map(v=>'<option>'+v+'</option>').join("")+'</select>';
+function customForm(){
+  return '<div class="cf"><label>Character name<input type="text" id="c_name"></label>'+
+    '<label>Folk'+sel("c_folk",FOLKS)+'</label>'+
+    '<label class="hy">Animal (Hybrid)<input type="text" id="c_animal"></label>'+
+    '<label class="hy">Animal\'s gift (Hybrid)<input type="text" id="c_gift"></label>'+
+    '<label>Archetype'+sel("c_arch",ARCHS)+'</label>'+
+    '<label>Flame'+sel("c_flame",Object.keys(FLAMES))+'</label>'+
+    ["Courage","Empathy","Instinct","Wit"].map(f=>'<label>'+f+sel("c_"+f,["+2","+1","0","\u22121"])+'</label>').join("")+
+    '<label>Quote (optional)<input type="text" id="c_quote"></label></div>'+
+    '<div class="muted" id="c_msg">Copy the answers from the form. Focus: +2, +1, 0 and \u22121, each once.</div>';
+}
+function wireCustom(){
+  const tog=()=>document.querySelectorAll(".hy").forEach(e=>e.style.display=$("c_folk").value==="Hybrid"?"flex":"none");
+  $("c_folk").onchange=tog;tog();
+  // começa com o Focus sugerido do arquétipo
+  const fill=()=>{const a={Vanguard:["+2","0","+1","\u22121"],Diplomat:["\u22121","+2","0","+1"],Strategist:["\u22121","0","+1","+2"],Scout:["+1","\u22121","+2","0"]}[$("c_arch").value];
+    ["Courage","Empathy","Instinct","Wit"].forEach((f,i)=>$("c_"+f).value=a[i])};
+  $("c_arch").onchange=fill;fill();
+}
+function readCustom(){
+  const name=$("c_name").value.trim();if(!name)return {err:"Write the character's name"};
+  const vals=["Courage","Empathy","Instinct","Wit"].map(f=>$("c_"+f).value);
+  if(new Set(vals).size!==4)return {err:"Focus: use +2, +1, 0 and \u22121 once each"};
+  const num=v=>v==="+2"?2:v==="+1"?1:v==="0"?0:-1;
+  const c={name,folk:$("c_folk").value,archetype:$("c_arch").value,flame:$("c_flame").value,quote:$("c_quote").value.trim(),
+    focus:{Courage:num(vals[0]),Empathy:num(vals[1]),Instinct:num(vals[2]),Wit:num(vals[3])}};
+  if(c.folk==="Hybrid"){c.animal=$("c_animal").value.trim();c.gift=$("c_gift").value.trim();
+    if(!c.animal||!c.gift)return {err:"Hybrid: write the animal and its gift"}}
+  return {c};
 }
 
 if(!tid){
   // criar mesa
   const opts=Object.entries(CHARS).map(([k,c])=>'<label><input type="checkbox" value="'+k+'" checked> '+esc(c.name)+' <span class="muted">· '+c.archetype+' · '+c.flame+'</span></label>').join("");
   const list=remembered().map(x=>'<div class="row"><a style="color:var(--teal)" href="?t='+x.t+'">'+esc(x.name)+'</a><span class="muted">'+new Date(x.at).toLocaleDateString()+'</span></div>').join("")||'<div class="muted">No tables created on this computer yet.</div>';
-  $("app").innerHTML='<div class="panel"><h2 style="margin-top:0">NEW TABLE</h2><input type="text" id="tname" placeholder="e.g. One-shot · Sat 10 Jan · 10h"><div class="pick">'+opts+'</div><button class="btn" id="create">Create table and sheets</button></div><div class="panel"><h2 style="margin-top:0">YOUR TABLES</h2>'+list+'</div>';
+  $("app").innerHTML='<div class="panel"><h2 style="margin-top:0">NEW TABLE</h2><input type="text" id="tname" placeholder="e.g. One-shot · Sat 10 Jan · 10h"><div class="pick">'+opts+'</div><button class="btn" id="create">Create table and sheets</button><div class="muted" style="margin-top:8px">Only the ready characters here. Players who made their own: create the table, then use "Add a player\'s own character".</div></div><div class="panel"><h2 style="margin-top:0">YOUR TABLES</h2>'+list+'</div>';
   $("create").onclick=async()=>{
     const name=$("tname").value.trim()||"Table "+new Date().toLocaleDateString();
     const keys=[...document.querySelectorAll(".pick input:checked")].map(i=>i.value);
@@ -99,10 +136,14 @@ if(!tid){
   function draw(){
     const add=Object.entries(CHARS).map(([k,c])=>'<option value="'+k+'">'+esc(c.name)+'</option>').join("");
     $("app").innerHTML='<div class="warn"><b>GM only.</b> This page shows every sheet at this table. Never send this link to a student — send each student their own link (button under each character).</div>'+
-      '<div class="bar"><button class="btn ghost sm" id="cpall">Copy all student links</button><button class="btn ghost sm" id="cpgm">Copy this GM link</button><span class="muted">Add a character:</span><select id="addk" style="background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px">'+add+'</select><button class="btn sm" id="addb">Add</button><a class="muted" href="./" style="margin-left:auto;color:var(--teal)">New table</a></div><div class="grid" id="cards"></div>';
+      '<div class="bar"><button class="btn ghost sm" id="cpall">Copy all student links</button><button class="btn ghost sm" id="cpgm">Copy this GM link</button><span class="muted">Add a character:</span><select id="addk" style="background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px">'+add+'</select><button class="btn sm" id="addb">Add</button><button class="btn ghost sm" id="addc">Add a player\'s own character</button><a class="muted" href="./" style="margin-left:auto;color:var(--teal)">New table</a></div><div class="panel" id="cpanel" style="display:none"><h2 style="margin-top:0">PLAYER\'S OWN CHARACTER</h2>'+customForm()+'<div class="acts"><button class="btn sm" id="csave">Create sheet</button><button class="btn ghost sm" id="ccancel">Cancel</button></div></div><div class="grid" id="cards"></div>';
     $("cpgm").onclick=()=>copy(location.href,"GM link copied");
-    $("cpall").onclick=()=>copy(T.sheets.map(sh=>{const d=live[sh.s]&&live[sh.s].d;const n=d?d.char.name:CHARS[sh.c].name;return n+": "+sheetLink(sh.s)}).join("\n"),"All student links copied");
+    $("cpall").onclick=()=>copy(T.sheets.map(sh=>{const d=live[sh.s]&&live[sh.s].d;const n=d?d.char.name:(CHARS[sh.c]?CHARS[sh.c].name:"Character");return n+": "+sheetLink(sh.s)}).join("\n"),"All student links copied");
     $("addb").onclick=async()=>{const k=$("addk").value;$("addb").disabled=true;try{const sh=await makeSheet(k);await updateDoc(tref,{sheets:[...T.sheets,sh]})}catch(e){console.error(e);toast("Error")}$("addb").disabled=false};
+    $("addc").onclick=()=>{$("cpanel").style.display="block";wireCustom()};
+    $("ccancel").onclick=()=>{$("cpanel").style.display="none"};
+    $("csave").onclick=async()=>{const r=readCustom();if(r.err){$("c_msg").textContent=r.err;$("c_msg").style.color="var(--bad)";return}
+      $("csave").disabled=true;try{const sh=await makeSheet(null,r.c);await updateDoc(tref,{sheets:[...T.sheets,sh]})}catch(e){console.error(e);toast("Error")}};
     drawCards();
   }
   function drawCards(){

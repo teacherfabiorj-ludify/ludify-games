@@ -65,7 +65,7 @@ export function build(c){
   if(c.folk==="Hybrid") trait=["The Animal's Gift ("+c.animal+")",c.gift];
   else if(c.folk==="Human"&&c.bloodline) trait=TRAITS[c.bloodline];
   else trait=TRAITS[c.folk];
-  const folkLine=c.folk==="Human"?("Human · "+c.lineage+(c.bloodline?" · "+c.bloodline:"")):c.folk==="Hybrid"?("Hybrid · "+c.animal):c.folk;
+  const folkLine=c.folk==="Human"?["Human",c.lineage,c.bloodline].filter(Boolean).join(" · "):c.folk==="Hybrid"?("Hybrid · "+c.animal):c.folk;
   return {...c,folkLine,trait,fl:f,focus:c.focus||ARCH_FOCUS[c.archetype],
     kit:(c.kit||ARCH_KIT[c.archetype]).map(([n,s])=>({n,s})),warrant:"Full Warrant · Apprentice Warden of the Concord"};
 }

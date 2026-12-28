@@ -233,7 +233,7 @@ else{
     $("portrait").textContent=CHAR.name.split(" ").map(w=>w[0]).join("");
     $("name").textContent=CHAR.name;
     $("sub").innerHTML=esc(CHAR.folkLine)+" · <b>"+CHAR.archetype+"</b>";
-    $("quote").textContent="\u201C"+CHAR.quote+"\u201D";
+    $("quote").textContent=CHAR.quote?"\u201C"+CHAR.quote+"\u201D":"";
     $("chips").innerHTML='<span class="chip flame">'+CHAR.flame+' flame</span><span class="chip">Apprentice Warden</span>';
     $("trait").innerHTML="<b>"+esc(CHAR.trait[0])+"</b> — "+esc(CHAR.trait[1]);
     if(document.activeElement!==$("player"))$("player").value=S.player;
